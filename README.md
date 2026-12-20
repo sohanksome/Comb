@@ -1,23 +1,101 @@
-# PR Message Quality Assurance Bot
+<p align="center"><img src="poster/public/comb-bee.svg" width="112" alt="Comb bee"></p>
 
-<p align="left">
-  <a href="https://csic30216-fall26.denniswang.net/"><img src="https://img.shields.io/badge/NYCU_AI--in--the--Loop-Fall_2026_%C2%B7_Group_24-0969da" alt="NYCU AI-in-the-Loop, Fall 2026, Group 24"></a>
+<h1 align="center">Comb</h1>
+
+<p align="center"><b>A sandboxed coding agent that reviews PRs by your rules</b></p>
+
+<p align="center">
+  <a href="https://csic30216-fall26.denniswang.net/"><img src="https://img.shields.io/badge/NYCU_AI--in--the--Loop-Fall_2026%2C_Group_24-0969da" alt="NYCU AI-in-the-Loop, Fall 2026, Group 24"></a>
   <a href="https://github.com/sohanksome"><img src="https://img.shields.io/badge/sohanksome-24292f?logo=github" alt="sohanksome"></a>
   <a href="https://github.com/heyvrann"><img src="https://img.shields.io/badge/heyvrann-24292f?logo=github" alt="heyvrann"></a>
   <a href="https://github.com/UGisBusy"><img src="https://img.shields.io/badge/UGisBusy-24292f?logo=github" alt="UGisBusy"></a>
   <a href="https://github.com/stickerdaniel"><img src="https://img.shields.io/badge/stickerdaniel-24292f?logo=github" alt="stickerdaniel"></a>
 </p>
 
-This project is a bot that reviews incoming pull requests against a project's quality bar and keeps asking for changes until a PR meets it. Everything a script can check runs as a CI check. The bot uses an LLM for what a script can't judge, such as whether the description explains why a change is needed or whether the tests cover the changed behavior. The bot plays bad cop and pushes back whenever a quality criterion is missing. The maintainer plays good cop, discusses ideas, thanks contributors and merges their work. A dashboard that lists open PRs ready for human review may follow later and is not part of the evaluation.
+Define any PR check in `.prq/criteria.json`, from code rules and tests to descriptions. When a maintainer comments `/review`, Claude Code inspects the diff and repository in a networkless sandbox. Comb posts one advisory comment with evidence, fixes, and a prompt for a coding agent.
 
-## Poster draft
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/media/comb-review-dark.png">
+  <img src="docs/media/comb-review-light.png" alt="Comb review comment on linkedin-mcp-server #1630" width="720">
+</picture>
 
-[Edit and export the poster](poster/) | [A4 proof](https://github.com/sohanksome/PR-message-quality-assurance-bot/blob/poster-export/Group24_poster_A4.pdf) | [A2 print PDF](https://github.com/sohanksome/PR-message-quality-assurance-bot/blob/poster-export/Group24_poster.pdf) | [Export runs](https://github.com/sohanksome/PR-message-quality-assurance-bot/actions/workflows/poster.yml)
+<sub>Default PR description checks on <a href="https://github.com/stickerdaniel/linkedin-mcp-server/pull/1630#issuecomment-7830932573">linkedin-mcp-server #1630</a>, 18 Dec 2026.</sub>
 
-The permanent PDF links are populated by the first successful main export.
-PRs include preview artifacts. Branding follows the open [proposal (#37)](https://github.com/sohanksome/PR-message-quality-assurance-bot/issues/37) and remains subject to team review.
+## Setup and use
+
+1. Generate `.github/workflows/review.yml` from a Comb commit and add it to the default branch.
+2. Write your own checks in `.prq/criteria.json` (or start from [`criteria.json`](reviewer/templates/criteria.json)) and add `.prq/config.toml`.
+3. Create a protected `prq` environment: set `PRQ_MODE` to `mock` for a dry run with synthetic passes, or `live` with `PRQ_LIVE_AUTH` (a short-lived Claude OAuth login, see [Live mode](reviewer/templates/github/README.md#live-mode)).
+4. With write access, put `/review` alone on the first line of a new PR comment.
+
+<details>
+<summary>Example: a check on code</summary>
+
+```json
+{
+  "parts": [
+    {
+      "id": "security",
+      "title": "Security",
+      "points": [
+        {
+          "id": "no_logged_secrets",
+          "label": "No secrets written to logs",
+          "priority": "fix_first",
+          "question": "Does the changed code avoid logging tokens, passwords, or API keys?",
+          "fail_if": [
+            "A log, print, or error call in the diff writes a token, password, or key value."
+          ]
+        }
+      ]
+    }
+  ]
+}
+```
+
+</details>
+
+Commands: [workflow guide](reviewer/templates/github/README.md). Offline test: [install guide](docs/install_guide.md).
+
+## How a review runs
+
+1. A maintainer with write access comments `/review` to start the `review` job.
+2. Claude Code runs in a networkless gVisor sandbox.
+3. A broker on the host caps requests, bytes, and time. The model login stays outside the sandbox.
+4. A separate `publish` job without the login posts or updates one PR comment.
+
+## Details
+
+<details>
+<summary>Default checks: 10 on the PR description</summary>
+
+- **Problem:** what is wrong or missing; who is affected; related issue link.
+- **Summary:** section filled in (script); what the change does; matches the diff.
+- **Verification:** section filled in (script); how it was checked; tests for changed behavior; screenshots for changed pages.
+
+Scripts run 2 checks. Claude Code judges 8 against the diff. Configure checks and priorities in [`criteria.json`](reviewer/templates/criteria.json).
+
+</details>
+
+<details>
+<summary>Results</summary>
+
+- **Live trial:** 2 PRs reviewed on `linkedin-mcp-server`; 1 correct suggestion, not yet addressed ([#65](https://github.com/sohanksome/PR-message-quality-assurance-bot/issues/65)).
+- **User sessions:** 3 participants edited 1 description alone and 1 after a live review ([sessions](docs/outcome_sessions.md)).
+- **Install test:** fresh-clone run ([results](docs/install_results.md)).
+
+</details>
+
+## Course project
+
+Comb is the Group 24 project in [AI in the Loop](https://csic30216-fall26.denniswang.net/) at NYCU, Fall 2026.
+
+[Poster (A2 PDF)](https://github.com/sohanksome/PR-message-quality-assurance-bot/blob/poster-export/Group24_poster.pdf) | [Decisions](DECISIONS.md) | [Install guide](docs/install_guide.md)
 
 ## CP3 progress
+
+<details>
+<summary>Task list, owners and proof</summary>
 
 **By Sun 13 Dec, 17:00 Taipei**, [comment on the draft](https://github.com/sohanksome/PR-message-quality-assurance-bot/pull/36) with the tasks you’ll keep, take on or swap. Include the IDs and any time constraints. As agreed on Google Meet, we’ll settle assignments after everyone replies.
 
@@ -78,7 +156,12 @@ For code, start only when **Needs** has merged into `main`. For other tasks, col
 
 **Each member:** one more merged PR with substantive code since CP2, one full PR revision cycle (changes requested, update, approval) and two steward turns in [DECISIONS.md](DECISIONS.md) in total.
 
+</details>
+
 ## CP2 progress
+
+<details>
+<summary>Task list and status</summary>
 
 All our CP2 tasks from [the CP2 plan](docs/cp2-plan.md), where the done criteria live. When your PR finishes a task, tick its row in that PR. Due Sun 29 Nov, 23:59 Taipei.
 
@@ -110,7 +193,12 @@ All our CP2 tasks from [the CP2 plan](docs/cp2-plan.md), where the done criteria
 | 11/29 | **S4** DECISIONS.md complete | All | - | - | ⬜ |
 | 11/29 | **S5** Contributor graph, zip, E3 upload | Daniel | - | S3, S4 | ⬜ |
 
+</details>
+
 ## AI usage guidelines
+
+<details>
+<summary>Tools, documentation and disagreements</summary>
 
 ### Tools and what we use them for
 
@@ -137,7 +225,12 @@ Coding agents get the same rules in [CLAUDE.md](CLAUDE.md), so they follow them 
 - **If we still disagree**, the code steward decides and adds one sentence on why to DECISIONS.md.
 - **Ready to merge** means it passes the tests, follows the PR template, and someone other than the person who generated it can explain it.
 
+</details>
+
 ## Part 3: Evaluation plan (draft)
+
+<details>
+<summary>Problem grounding and evaluation plan</summary>
 
 ### Problem grounding
 
@@ -152,3 +245,5 @@ Coding agents get the same rules in [CLAUDE.md](CLAUDE.md), so they follow them 
 - **Method:** structured observation of PR activity with a fixed coding sheet, plus brief interviews. The baseline is fixed now: all 53 contributor PRs merged by 24 September 2026. A PR counts as needing maintainer work if it has at least one non-merge commit by the maintainer. The bot runs on new PRs from week 10. Interim results go into CP2 in week 12, and observation continues until week 14.
 - **Minimum evidence threshold:** the bot has reviewed at least 20 contributor PRs and at least 10 of them are merged or closed, contributors resolved at least half of the bot's requests with their own commits, the share of merged PRs with maintainer commits is below 40% (baseline 29 of 53, 55%), and at least 3 contributors from outside our team told us in an interview what the bot changed for them.
 - **Known limits:** the maintainer is on our team and controls one of the metrics, Greptile keeps reviewing alongside our bot, the sample is small, and the maintainer often merges in batches.
+
+</details>
