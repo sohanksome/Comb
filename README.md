@@ -25,7 +25,7 @@ Define any PR check in `.prq/criteria.json`, from code rules and tests to descri
 
 1. Generate `.github/workflows/review.yml` from a Comb commit and add it to the default branch.
 2. Write your own checks in `.prq/criteria.json` (or start from [`criteria.json`](reviewer/templates/criteria.json)) and add `.prq/config.toml`.
-3. Create a protected `prq` environment: set `PRQ_MODE` to `mock` for a dry run with synthetic passes, or `live` with `PRQ_LIVE_AUTH` (Claude login).
+3. Create a protected `prq` environment: set `PRQ_MODE` to `mock` for a dry run with synthetic passes, or `live` with `PRQ_LIVE_AUTH` (a short-lived Claude OAuth login, see [Live mode](reviewer/templates/github/README.md#live-mode)).
 4. With write access, put `/review` alone on the first line of a new PR comment.
 
 <details>
