@@ -169,3 +169,9 @@
 **Why:** The repository's skills are part of the setup in the 9 Dec decision. Since [#42](https://github.com/sohanksome/Comb/pull/42), the profile had only Read, Glob, Grep and Write, and without the Skill tool Claude Code doesn't give skills to the model. Skills come from the trusted revision, never from the PR. Without a shell, the agent can't run a skill's scripts.\
 **Alternative rejected:** Skills would stay off until command execution was available to the agent.\
 **Led by:** Daniel
+
+## 2026-12-22: Comb runs the repository's test command, never the agent
+**What:** When the trusted `.prq/config.toml` has a `[tests]` table, Comb runs one fixed Python command on the PR head before the agent starts. `uv sync --frozen` installs the dependencies of the trusted revision with network under runc. The command then runs under gVisor without network, broker lease, socket or `/output`, with a deadline of at most 180 s. The agent reads the status, exit code and the last 8 KiB of output from `request.json` and keeps its read-only tools. This revises "never execute the submission" in the [implementation plan](docs/reviewer_plan.md#sandbox-boundaries).\
+**Why:** The agent can only guess from reading whether the changed tests pass. A fixed command from the trusted config gives it a test result without a shell, and dependency changes in the PR never get installed.\
+**Alternative rejected:** A shell for the agent, a setup command from the config, and installing the PR's own dependencies.\
+**Led by:** Daniel
