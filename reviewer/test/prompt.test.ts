@@ -38,7 +38,7 @@ test("without a test run the agent gets the prompt byte for byte as before", asy
 // AI-written.
 test("with a test run the agent gets one more sentence that names Comb's run and keeps every other sentence", async () => {
   const [seen = ""] = await promptSeen({ ...request, tests })
-  const sentence = "`tests` in the request holds the result of the repository's test command, run by Comb on the PR head offline with the default branch's dependencies. Use it as evidence for points about tests or verification, and say it was Comb's run, not the contributor's."
+  const sentence = "`tests` in the request holds Comb's attempt to run the repository's test command on the PR head offline with the default branch's dependencies. Use it as evidence for points about tests or verification, and say it was Comb's run, not the contributor's."
   expect(seen.replace(` ${sentence}`, "")).toBe(before)
   expect(seen).toBe(prompt({ tests }))
   expect(seen.indexOf(sentence)).toBeLessThan(seen.indexOf("Decide each point"))
