@@ -78,8 +78,9 @@ jobs:
           chmod 755 herdr
           curl -fsSL -o cliproxy.tar.gz "https://github.com/router-for-me/CLIProxyAPI/releases/download/v$CLIPROXY_VERSION/CLIProxyAPI_${CLIPROXY_VERSION}_linux_amd64.tar.gz"
           echo "$CLIPROXY_SHA256  cliproxy.tar.gz" | sha256sum -c -
-          mkdir -p prq-run/output
+          mkdir -p prq-run/output prq-run/tests
           sudo mount -t tmpfs -o "size=16m,uid=$(id -u),gid=$(id -g),mode=0777" tmpfs prq-run/output
+          sudo mount -t tmpfs -o "size=2g,uid=$(id -u),gid=$(id -g),mode=0755" tmpfs prq-run/tests
           "$RUNNER_TEMP/prq" doctor --output-dir prq-run/output --max-output-bytes 16777216
 
       - name: Review
@@ -112,6 +113,7 @@ jobs:
           "$RUNNER_TEMP/prq" review --repo "$GITHUB_REPOSITORY" --pr "$PR" --trigger-comment "$COMMENT" \
             --trusted-sha "$GITHUB_SHA" --run-id "$GITHUB_RUN_ID" --run-attempt "$GITHUB_RUN_ATTEMPT" \
             --out "$RUNNER_TEMP/result.json" --repo-dir trusted --work-dir "$RUNNER_TEMP/prq-run" \
+            --tests-dir "$RUNNER_TEMP/prq-run/tests" \
             --config trusted/.prq/config.toml --criteria trusted/.prq/criteria.json \
             --profile "prq-src/reviewer/profiles/claude.toml" --image prq-agent:local \
             --herdr "$RUNNER_TEMP/herdr" --prq "$RUNNER_TEMP/prq" \
@@ -120,8 +122,9 @@ jobs:
       - name: Verify cleanup
         if: always()
         run: |
-          output="$RUNNER_TEMP/prq-run/output"
-          if mountpoint -q "$output"; then sudo umount "$output"; fi
+          for mount in "$RUNNER_TEMP/prq-run/output" "$RUNNER_TEMP/prq-run/tests"; do
+            if mountpoint -q "$mount"; then sudo umount "$mount"; fi
+          done
           test -z "$(docker ps -aq --filter label=prq.review)"
           if pgrep -x cli-proxy-api; then exit 1; fi
           test -z "$(find "$RUNNER_TEMP" -maxdepth 1 \( -name 'prq-sidecar-*' -o -name 'prq-uds-*' \) -print -quit)"

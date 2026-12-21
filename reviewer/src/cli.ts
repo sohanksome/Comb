@@ -1,4 +1,4 @@
-import { Config, Effect, Redacted } from "effect"
+import { Config, Effect, Option, Redacted } from "effect"
 import { Command, Flag } from "effect/cli"
 import { BunRuntime, BunServices } from "@effect/platform-bun"
 import { handlers } from "./checks.ts"
@@ -16,6 +16,7 @@ import { serveRelay } from "./relay.ts"
 import { loadContext, replay as replayContext, type Preparation } from "./replay.ts"
 import { review as reviewPullRequest } from "./review.ts"
 import { doctor as checkRuntime } from "./sandbox.ts"
+import { runTests } from "./tests.ts"
 import { decodeStrict } from "./schema.ts"
 
 export type Dependencies = Publisher & Preparation & {
@@ -65,6 +66,7 @@ const review = (dependencies?: Dependencies) => Command.make(
     out: Flag.String("out"),
     repoDir: Flag.String("repo-dir").pipe(Flag.withDefault(".")),
     workDir: Flag.String("work-dir"),
+    testsDir: Flag.String("tests-dir").pipe(Flag.optional),
     config: Flag.String("config"),
     criteria: Flag.String("criteria"),
     profile: Flag.String("profile"),
@@ -85,6 +87,9 @@ const review = (dependencies?: Dependencies) => Command.make(
       const criteria = yield* dependencies.loadCriteria(yield* text(flags.criteria))
       const profile = yield* loadProfile(yield* text(flags.profile))
       if (profile.kind !== config.agent) return yield* Effect.fail(new Error("configured agent does not match the pinned profile"))
+      const tests = config.tests
+      const testsDir = Option.getOrUndefined(flags.testsDir)
+      if (tests !== undefined && testsDir === undefined) return yield* Effect.fail(new Error("[tests] requires --tests-dir"))
       const judge = makeJudge({
         profile,
         inference: {
@@ -111,6 +116,12 @@ const review = (dependencies?: Dependencies) => Command.make(
         prepareWith: dependencies,
         encodeRequest: dependencies.encodeRequest,
         judge,
+        ...(tests === undefined || testsDir === undefined ? {} : {
+          runTests: (identity) => runTests({
+            repoDir: flags.repoDir, dir: testsDir, config: tests, run,
+            trustedSha: identity.trusted_sha, headSha: identity.head_sha,
+          }),
+        }),
       }).pipe(Effect.provide(yield* github))
       yield* Effect.promise(() => Bun.write(flags.out, encodeResult(result)))
       yield* Effect.sync(() => console.log(result.outcome._tag === "reviewed" ? "reviewed" : `infrastructure: ${result.outcome.reason}`))

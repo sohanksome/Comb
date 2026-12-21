@@ -2,6 +2,7 @@ import { expect, test } from "bun:test"
 import { readdirSync } from "node:fs"
 import { Effect } from "effect"
 import { buildRequest, descriptionDigest, encodeRequest, type PullRequestFacts, ReviewRequest } from "../src/context.ts"
+import { handlers } from "../src/checks.ts"
 import { dispatch, loadCriteria } from "../src/criteria.ts"
 import type { CriterionResult } from "../src/outcome.ts"
 import { decodeStrict, type Sha } from "../src/schema.ts"
@@ -105,4 +106,29 @@ test("appending a space changes the digest", () => {
 // AI-written.
 test("CRLF and LF versions of a description have different digests", () => {
   expect(descriptionDigest("a\r\nb")).not.toBe(descriptionDigest("a\nb"))
+})
+
+const golden = (name: string) => Bun.file(`${import.meta.dir}/fixtures/expected/${name}`).text()
+const pinnedFacts = async (): Promise<PullRequestFacts> => ({
+  ...facts(await Bun.file(`${messagesDir}/linkedin-mcp-server-pr1415.md`).text()),
+  title: "feat: add pagination", linked_issues: [], omitted: [], diff: "",
+})
+
+// AI-written.
+test("without a test run the encoded request is byte for byte the one before the tests field existed", async () => {
+  const pinned = await pinnedFacts()
+  const both = dispatch(criteria, handlers, pinned.description)
+  expect(encodeRequest(buildRequest(pinned, both.judged, both.scripted))).toBe(await golden("request.json"))
+})
+
+// AI-written.
+test("a test run survives the real encoder and the strict decoder", () => {
+  const tests = {
+    command: ".venv/bin/python -m pytest -q", status: "failed" as const, exit_code: 1, duration_ms: 812,
+    output_tail: "1 failed ✗\n", notes: ["dependencies from the default branch"],
+  }
+  const encoded = encodeRequest({ ...buildRequest(facts("text"), judged, scripted), tests })
+  expect(JSON.parse(encoded).tests).toEqual(tests)
+  expect(decode(encoded).tests).toEqual(tests)
+  expect(() => decode(encoded.replace('"failed"', '"flaky"'))).toThrow()
 })

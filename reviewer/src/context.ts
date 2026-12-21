@@ -13,6 +13,16 @@ export const Omitted = Schema.Struct({
   kind: Schema.Literals(["symlink", "gitlink", "lfs_pointer"]),
 })
 
+export const TestRun = Schema.Struct({
+  command: Schema.String,
+  status: Schema.Literals(["passed", "failed", "timeout", "setup_failed", "unavailable"]),
+  exit_code: Schema.optionalKey(Schema.Int),
+  duration_ms: Schema.Int.check(Schema.isGreaterThanOrEqualTo(0)),
+  output_tail: Schema.String,
+  notes: Schema.Array(Schema.String),
+})
+export type TestRun = typeof TestRun.Type
+
 export const ReviewRequest = Schema.Struct({
   version: Schema.Literal(1),
   repository: Repository,
@@ -28,10 +38,11 @@ export const ReviewRequest = Schema.Struct({
   scripted: Schema.Array(CriterionResult),
   candidate_path: Schema.Literal("/candidate"),
   report_path: Schema.Literal("/output/report.json"),
+  tests: Schema.optionalKey(TestRun),
 })
 export type ReviewRequest = typeof ReviewRequest.Type
 
-export type PullRequestFacts = Omit<ReviewRequest, "version" | "review" | "diff_path" | "judge" | "scripted" | "candidate_path" | "report_path"> & {
+export type PullRequestFacts = Omit<ReviewRequest, "version" | "review" | "diff_path" | "judge" | "scripted" | "candidate_path" | "report_path" | "tests"> & {
   readonly review: Omit<ReviewIdentity, "description_sha256">
   readonly diff: string
 }

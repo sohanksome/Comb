@@ -67,16 +67,18 @@ jobs:
           chmod 755 herdr
           curl -fsSL -o cliproxy.tar.gz "https://github.com/router-for-me/CLIProxyAPI/releases/download/v$CLIPROXY_VERSION/CLIProxyAPI_${CLIPROXY_VERSION}_linux_amd64.tar.gz"
           echo "$CLIPROXY_SHA256  cliproxy.tar.gz" | sha256sum -c -
-          mkdir -p prq-run/{workspace,candidate,output,sandbox-output}
+          mkdir -p prq-run/{workspace,candidate,output,sandbox-output,tests}
           sudo mount -t tmpfs -o "size=16m,uid=$(id -u),gid=$(id -g),mode=0777" tmpfs prq-run/output
           sudo mount -t tmpfs -o "size=16m,uid=$(id -u),gid=$(id -g),mode=0777" tmpfs prq-run/sandbox-output
+          sudo mount -t tmpfs -o "size=2g,uid=$(id -u),gid=$(id -g),mode=0755" tmpfs prq-run/tests
       - name: Check gVisor limits and interruption
         working-directory: reviewer
         env:
           PRQ_TEST_OUTPUT: ${{ runner.temp }}/prq-run/sandbox-output
+          PRQ_TEST_TESTS_DIR: ${{ runner.temp }}/prq-run/tests
         run: |
           docker pull --quiet busybox:1.37
-          bun test test/sandbox.test.ts
+          bun test test/sandbox.test.ts test/tests.test.ts
       - name: Review a fixture through Herdr and the loopback provider
         working-directory: reviewer
         env:
@@ -88,7 +90,7 @@ jobs:
       - name: Check cleanup
         if: always()
         run: |
-          for output in "$RUNNER_TEMP/prq-run/output" "$RUNNER_TEMP/prq-run/sandbox-output"; do
+          for output in "$RUNNER_TEMP/prq-run/output" "$RUNNER_TEMP/prq-run/sandbox-output" "$RUNNER_TEMP/prq-run/tests"; do
             if mountpoint -q "$output"; then sudo umount "$output"; fi
           done
           test -z "$(docker ps -aq --filter label=prq.review)"

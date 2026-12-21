@@ -1,13 +1,13 @@
 import { Effect } from "effect"
-import { PROMPT } from "./prompt.ts"
+import { prompt } from "./prompt.ts"
 import type { Judge, Judged } from "./review.ts"
 import { runTerminal, type TerminalRun } from "./runtime.ts"
 
 type Options = Omit<TerminalRun, "mounts" | "prompt"> & Pick<TerminalRun["mounts"], "prq" | "herdr">
 
-export const makeJudge = ({ prq, herdr, ...options }: Options, terminal = runTerminal): Judge => (_request, paths) =>
+export const makeJudge = ({ prq, herdr, ...options }: Options, terminal = runTerminal): Judge => (request, paths) =>
   Effect.gen(function* () {
-    const run = yield* Effect.result(terminal({ ...options, mounts: { ...paths, prq, herdr }, prompt: PROMPT }))
+    const run = yield* Effect.result(terminal({ ...options, mounts: { ...paths, prq, herdr }, prompt: prompt(request) }))
     const model = options.inference.model
     if (run._tag === "Failure") {
       const error = run.failure

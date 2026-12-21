@@ -1,5 +1,5 @@
 import { Effect, Schema } from "effect"
-import { DecodeError, PositiveInt, decodeStrict } from "./schema.ts"
+import { DecodeError, PositiveInt, SingleLine, decodeStrict } from "./schema.ts"
 
 export const Budget = Schema.Struct({
   requests: PositiveInt,
@@ -15,11 +15,19 @@ const Upstream = Schema.String.check(Schema.makeFilter((value) => {
   return url !== null && ["http:", "https:"].includes(url.protocol) && !url.username && !url.password
 }))
 
+export const Tests = Schema.Struct({
+  image: Schema.String.check(Schema.isPattern(/^[a-z0-9][^\s@]*@sha256:[0-9a-f]{64}$/)),
+  run: SingleLine,
+  timeout_seconds: Schema.Int.check(Schema.isBetween({ minimum: 1, maximum: 180 })),
+})
+export type Tests = typeof Tests.Type
+
 export const Config = Schema.Struct({
   agent: Schema.NonEmptyString,
   model: Schema.NonEmptyString,
   upstream: Schema.Struct({ url: Upstream }),
   budget: Budget,
+  tests: Schema.optionalKey(Tests),
 })
 export type Config = typeof Config.Type
 

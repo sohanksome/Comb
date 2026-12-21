@@ -27,6 +27,14 @@ const summarize = (path: string, raw: unknown) => {
   }
 }
 
+export const syntheticReport = (request: ReviewRequest): Report => ({
+  version: 1, head_sha: request.review.head_sha,
+  criteria: request.judge.flatMap(({ points }) => points.map(({ id }) => ({
+    id, status: "pass" as const,
+    evidence: id === "verification_tests" && request.tests ? `Comb's test run: ${request.tests.status}.` : "Synthetic review fixture.",
+  }))),
+})
+
 export const provider = (answer: () => Promise<Report>, fail = false, seen: unknown[] = [], bodies: string[] = []) => Bun.serve({
   hostname: "127.0.0.1", port: 0,
   async fetch(req) {
@@ -68,14 +76,9 @@ export const provider = (answer: () => Promise<Report>, fail = false, seen: unkn
 if (import.meta.main) {
   const [path, mode] = process.argv.slice(2)
   if (!path || (mode !== "mock" && mode !== "fail500")) throw new Error("Expected request path and mock mode")
-  const server = provider(async () => {
-    const request = Schema.decodeUnknownSync(ReviewRequest, { onExcessProperty: "error" })(await Bun.file(path).json())
-    return {
-      version: 1, head_sha: request.review.head_sha,
-      criteria: request.judge.flatMap(({ points }) => points.map(({ id }) => ({
-        id, status: "pass" as const, evidence: "Synthetic review fixture.",
-      }))),
-    }
-  }, mode === "fail500")
+  const server = provider(
+    async () => syntheticReport(Schema.decodeUnknownSync(ReviewRequest, { onExcessProperty: "error" })(await Bun.file(path).json())),
+    mode === "fail500",
+  )
   console.log(server.port)
 }

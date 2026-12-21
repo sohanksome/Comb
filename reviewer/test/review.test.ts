@@ -8,11 +8,13 @@ import { makeJudge } from "../src/judge.ts"
 import { encodeResult, Result } from "../src/outcome.ts"
 import { loadProfile } from "../src/profile.ts"
 import { startMockProvider } from "./mock-provider.ts"
-import { ReviewRequest } from "../src/context.ts"
+import { buildRequest, encodeRequest, ReviewRequest, type TestRun } from "../src/context.ts"
+import { dispatch } from "../src/criteria.ts"
+import type { ReviewIdentity } from "../src/outcome.ts"
 import { doubles } from "./doubles.ts"
 import { diff } from "../src/facts.ts"
 import { type CommentWithPermission, Forge, type PullRequest } from "../src/forge/Forge.ts"
-import { type Judge, type Judged, review } from "../src/review.ts"
+import { type Judge, type Judged, review, type ReviewInput } from "../src/review.ts"
 import { decodeStrict, Sha } from "../src/schema.ts"
 
 const root = await mkdtemp(join(tmpdir(), "prq-review-"))
@@ -72,14 +74,14 @@ const writing = (report: (request: ReviewRequest) => string | undefined, calls: 
 const valid = (request: ReviewRequest) =>
   JSON.stringify({ version: 1, head_sha: request.review.head_sha, criteria: JUDGED.map((id) => ({ id, status: "pass", evidence: "ok" })) })
 
-const go = (judge: Judge, patch?: Parameters<typeof forge>[0]) => {
+const go = (judge: Judge, patch?: Parameters<typeof forge>[0], extra: Partial<Pick<ReviewInput, "runTests" | "encodeRequest" | "prepareWith">> = {}) => {
   const workDir = join(root, `run-${++n}`)
   const run = { repository: "owner/repo", pr: 7, trigger_comment_id: "900", trusted_sha: trusted, run_id: "1", run_attempt: 1 }
   return Effect.runPromise(
     review({
       repo: { owner: "owner", name: "repo" }, run, repoDir: freshClone(), workDir, criteria, model: "m",
       bounds: { maxFiles: 100, maxBytes: 1_000_000, diffBytes: 100_000 },
-      prepareWith: doubles, encodeRequest: doubles.encodeRequest, judge,
+      prepareWith: doubles, encodeRequest: doubles.encodeRequest, judge, ...extra,
     }).pipe(Effect.provide(forge(patch))),
   ).then((result) => ({ result, workDir }))
 }
@@ -213,4 +215,35 @@ test("editing the writable request cannot change the expected report head", asyn
     return judged()
   }))
   expect(result.outcome).toMatchObject({ _tag: "infrastructure", reason: "report_invalid" })
+})
+
+const real = { encodeRequest, prepareWith: { dispatch, buildRequest } }
+
+// AI-written.
+test("without a test run the review writes the request and result keys it wrote before", async () => {
+  const calls: ReviewRequest[] = []
+  const { result, workDir } = await go(writing(valid, calls), undefined, real)
+  const written = await readFile(join(workDir, "output", "request.json"), "utf8")
+  expect(written).toBe(encodeRequest(calls[0]!))
+  expect(written).not.toContain('"tests"')
+  expect(Object.keys(result.durations_ms)).toEqual(["snapshot", "judge", "total"])
+  expect(Object.keys(JSON.parse(encodeResult(result)))).toEqual(["version", "run", "review", "outcome", "requested_by", "agent", "herdr", "model", "usage", "durations_ms"])
+})
+
+// AI-written.
+test("a failed test run reaches request.json and the judge without failing the review", async () => {
+  const calls: ReviewRequest[] = []
+  const asked: ReviewIdentity[] = []
+  const tests: TestRun = { command: "pytest -q", status: "failed", exit_code: 1, duration_ms: 40, output_tail: "1 failed", notes: ["dependencies from the default branch"] }
+  const runTests = (identity: ReviewIdentity) => Effect.sync(() => {
+    asked.push(identity)
+    return tests
+  })
+  const { result, workDir } = await go(writing(valid, calls), undefined, { ...real, runTests })
+  const request = await Effect.runPromise(decodeStrict(ReviewRequest, "request")(await Bun.file(join(workDir, "output", "request.json")).json()))
+  expect(request.tests).toEqual(tests)
+  expect(calls[0]?.tests).toEqual(tests)
+  expect(asked.map(({ trusted_sha, head_sha }) => [trusted_sha, head_sha])).toEqual([[trusted, head]])
+  expect(result.outcome._tag).toBe("reviewed")
+  expect(Object.keys(result.durations_ms)).toContain("tests")
 })

@@ -80,6 +80,42 @@ export const docker = (args: ReadonlyArray<string>, timeoutMs = 60_000) =>
     catch: (error) => new SandboxError({ reason: "command_failed", detail: String(error) }),
   })
 
+export type Streamed = { readonly code: number; readonly timedOut: boolean; readonly tail: Uint8Array }
+
+const keepTail = (tail: Uint8Array, chunk: Uint8Array, limit: number): Uint8Array => {
+  if (chunk.length >= limit) return chunk.slice(chunk.length - limit)
+  const kept = tail.subarray(Math.max(0, tail.length + chunk.length - limit))
+  const next = new Uint8Array(kept.length + chunk.length)
+  next.set(kept)
+  next.set(chunk, kept.length)
+  return next
+}
+
+export const streamTail = (command: ReadonlyArray<string>, deadlineMs: number, limit: number) =>
+  Effect.tryPromise({
+    try: async (signal): Promise<Streamed> => {
+      const child = Bun.spawn([...command], { stdin: "ignore", stdout: "pipe", stderr: "pipe", signal })
+      let tail: Uint8Array = new Uint8Array(0)
+      let timedOut = false
+      const timer = setTimeout(() => {
+        timedOut = true
+        child.kill("SIGKILL")
+      }, deadlineMs)
+      const drain = async (stream: ReadableStream<Uint8Array>) => {
+        for await (const chunk of stream) tail = keepTail(tail, chunk, limit)
+      }
+      try {
+        const [, , code] = await Promise.all([drain(child.stdout), drain(child.stderr), child.exited])
+        return { code, timedOut, tail }
+      } finally {
+        clearTimeout(timer)
+      }
+    },
+    catch: (error) => new SandboxError({ reason: "command_failed", detail: String(error) }),
+  })
+
+export const dockerTail = (args: ReadonlyArray<string>, deadlineMs: number, limit: number) => streamTail(["docker", ...args], deadlineMs, limit)
+
 const checked = (args: ReadonlyArray<string>, timeoutMs?: number) =>
   docker(args, timeoutMs).pipe(
     Effect.flatMap((result) =>
