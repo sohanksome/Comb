@@ -137,6 +137,30 @@ test("polish findings start folded, stings stay open", () => {
 })
 
 // AI-written.
+test("polish findings start open when there are no stings", async () => {
+  expect(await golden("review-ready.md")).toContain('alt="P3 Polish">\n\n<details open>\n<summary><b>2 polish suggestions</b></summary>')
+  expect(await golden("review.md")).toContain('alt="P3 Polish">\n\n<details>\n<summary><b>2 polish suggestions</b></summary>')
+})
+
+// AI-written.
+test("a cut review says how many polish findings its fold keeps", () => {
+  const long = "w".repeat(FIELD_LIMIT)
+  const parts = Array.from({ length: 8 }, (_, p) => ({
+    id: `part_${p}`,
+    title: `Part ${p}`,
+    points: Array.from({ length: 8 }, (_, i) => ({ id: `p${p}_${i}`, label: `Point ${i}`, question: "Q?", priority: "polish" as const })),
+  }))
+  const big = Schema.decodeUnknownSync(Criteria)({ parts })
+  const results = parts.flatMap((part) => part.points.map((point) => ({ id: point.id, status: "fail" as const, title: long, evidence: long, fix: long })))
+  const body = renderReview(comment(results, { criteria: big }))
+  expect(body).toContain("> **Ready for human review.** 64 polish suggestions below.\n")
+  const kept = Number(/<details open>\n<summary><b>(\d+) of 64 polish suggestions<\/b><\/summary>/.exec(body)?.[1])
+  expect(kept).toBeGreaterThan(0)
+  expect(kept).toBeLessThan(64)
+  expect(body.split("\n⬡ **").length - 1).toBe(kept)
+})
+
+// AI-written.
 test("a check label with a line break stays on one table row", () => {
   const multiline = Schema.decodeUnknownSync(Criteria)({
     parts: criteria.parts.map((part) => ({

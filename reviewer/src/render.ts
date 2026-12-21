@@ -220,10 +220,13 @@ const render = (comment: ReviewComment, layout: Layout): string => {
     if (group.length === 0) continue
     lines.push("<br/>", BADGES[priority], "")
     // Polish findings start folded, so the stings stand out (R2: no E2 participant acted on one).
+    // Without stings they are all there is to read, so they start open.
     // The badge stays outside the summary: GitHub wraps images in a link, which a click would follow.
     if (priority === "polish") {
-      const count = plural(group.length, "polish suggestion", "polish suggestions")
-      lines.push("<details>", `<summary><b>${count}</b></summary>`, "<br/>", "")
+      const name = polish === 1 ? "polish suggestion" : "polish suggestions"
+      // A cut review keeps fewer than the counts above it name, so the summary says how many.
+      const count = group.length < polish ? `${group.length} of ${polish} ${name}` : `${polish} ${name}`
+      lines.push(stings.length === 0 ? "<details open>" : "<details>", `<summary><b>${count}</b></summary>`, "<br/>", "")
     }
     for (const { part, point, result } of group) {
       lines.push(

@@ -9,7 +9,7 @@
 <br/>
 <img src="https://img.shields.io/badge/P3-Polish-6E7781?style=flat-square" height="20" alt="P3 Polish">
 
-<details>
+<details open>
 <summary><b>2 polish suggestions</b></summary>
 <br/>
 
