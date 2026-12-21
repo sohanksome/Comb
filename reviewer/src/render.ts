@@ -219,6 +219,12 @@ const render = (comment: ReviewComment, layout: Layout): string => {
     const group = shown.filter(({ point }) => point.priority === priority)
     if (group.length === 0) continue
     lines.push("<br/>", BADGES[priority], "")
+    // Polish findings start folded, so the stings stand out (R2: no E2 participant acted on one).
+    // The badge stays outside the summary: GitHub wraps images in a link, which a click would follow.
+    if (priority === "polish") {
+      const count = plural(group.length, "polish suggestion", "polish suggestions")
+      lines.push("<details>", `<summary><b>${count}</b></summary>`, "<br/>", "")
+    }
     for (const { part, point, result } of group) {
       lines.push(
         `${icon(point.priority)} **${inline(result.title)}** &nbsp;<code>${html(part.title)}</code>`,
@@ -228,6 +234,7 @@ const render = (comment: ReviewComment, layout: Layout): string => {
         "",
       )
     }
+    if (priority === "polish") lines.push("</details>", "")
   }
 
   if (layout.prompt && findings.length > 0) {
