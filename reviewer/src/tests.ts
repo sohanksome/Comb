@@ -6,7 +6,6 @@ import type { TestRun } from "./context.ts"
 import type { RunIdentity } from "./outcome.ts"
 import { docker, dockerTail, LABEL, RUNTIME, SandboxError, type Streamed } from "./sandbox.ts"
 import type { Sha } from "./schema.ts"
-import { git } from "./snapshot.ts"
 
 export const SETUP_MS = 240_000
 export const TAIL_BYTES = 8 * 1024
@@ -59,6 +58,7 @@ export const setupArgs = (name: string, dir: string, image: string): ReadonlyArr
   "--runtime", "runc",
   "--network", "bridge",
   "--env", "UV_CACHE_DIR=/tmp/uv-cache",
+  "--env", "UV_PYTHON_DOWNLOADS=never",
   "--tmpfs", "/tmp:rw,exec,size=1g",
   ...work(dir, image, SETUP_COMMAND),
 ]
@@ -85,17 +85,21 @@ const fail = (detail: string) => (error: unknown) =>
   new SandboxError({ reason: "runtime_unavailable", detail: `${detail}: ${error instanceof Error ? error.message : String(error)}` })
 
 const extract = (repoDir: string, sha: Sha, target: string) =>
-  Effect.gen(function* () {
-    yield* Effect.tryPromise({ try: () => mkdir(target), catch: fail(`cannot create ${target}`) })
-    const archive = yield* git(repoDir, ["archive", "--format=tar", sha])
-    yield* Effect.tryPromise({
-      try: async () => {
-        const tar = Bun.spawn(["tar", "-x", "-f", "-", "-C", target], { stdin: archive, stdout: "ignore", stderr: "pipe" })
-        const [stderr, code] = await Promise.all([new Response(tar.stderr).text(), tar.exited])
-        if (code !== 0) throw new Error(stderr.slice(0, 300))
-      },
-      catch: fail(`cannot extract ${sha}`),
-    })
+  Effect.tryPromise({
+    try: async (signal) => {
+      await mkdir(target)
+      const archive = Bun.spawn(["git", "-C", repoDir, "archive", "--format=tar", sha], { signal, stdout: "pipe", stderr: "pipe" })
+      const tar = Bun.spawn(["tar", "-x", "-f", "-", "-C", target], { signal, stdin: archive.stdout, stdout: "ignore", stderr: "pipe" })
+      const [gitError, tarError, gitCode, tarCode] = await Promise.all([
+        new Response(archive.stderr).text(),
+        new Response(tar.stderr).text(),
+        archive.exited,
+        tar.exited,
+      ])
+      if (gitCode !== 0) throw new Error(`git archive: ${gitError.slice(0, 300)}`)
+      if (tarCode !== 0) throw new Error(tarError.slice(0, 300))
+    },
+    catch: fail(`cannot extract ${sha}`),
   })
 
 const moveVenv = (from: string, to: string) =>
@@ -108,6 +112,8 @@ const moveVenv = (from: string, to: string) =>
     catch: fail("cannot move the trusted .venv to the PR head"),
   })
 
+const ran = (status: TestRun["status"]) => status === "passed" || status === "failed" || status === "timeout"
+
 export const runTests = (input: TestsInput, host: Docker = hostDocker): Effect.Effect<TestRun> => {
   const trusted = join(input.dir, "trusted")
   const head = join(input.dir, "head")
@@ -119,7 +125,7 @@ export const runTests = (input: TestsInput, host: Docker = hostDocker): Effect.E
     ...(exitCode === undefined ? {} : { exit_code: exitCode }),
     duration_ms: Date.now() - started,
     output_tail: tailText(tail),
-    notes: note === undefined ? NOTES : [...NOTES, note],
+    notes: [...(ran(status) ? NOTES : []), ...(note === undefined ? [] : [note])],
   })
   const container = (name: string, args: ReadonlyArray<string>, deadlineMs: number) =>
     Effect.acquireUseRelease(Effect.succeed(name), () => host.run(args, deadlineMs), host.remove)

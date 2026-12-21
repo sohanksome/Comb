@@ -117,7 +117,13 @@ jobs:
             --config trusted/.prq/config.toml --criteria trusted/.prq/criteria.json \
             --profile "prq-src/reviewer/profiles/claude.toml" --image prq-agent:local \
             --herdr "$RUNNER_TEMP/herdr" --prq "$RUNNER_TEMP/prq" \
-            --cliproxy-archive "$RUNNER_TEMP/cliproxy.tar.gz"
+            --cliproxy-archive "$RUNNER_TEMP/cliproxy.tar.gz" &
+          prq_pid=$!
+          trap 'kill -TERM "$prq_pid" 2>/dev/null || true' INT TERM
+          until wait "$prq_pid"; do
+            status=$?
+            kill -0 "$prq_pid" 2>/dev/null || exit "$status"
+          done
 
       - name: Verify cleanup
         if: always()

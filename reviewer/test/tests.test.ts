@@ -86,6 +86,7 @@ test("a failing setup reports setup_failed with its output and never starts the 
   const { docker, calls, removed } = fake(() => Effect.succeed(exited(2, "uv.lock needs to be updated")), () => Effect.die("not reached"))
   const result = await Effect.runPromise(go(docker).run)
   expect(result).toMatchObject({ status: "setup_failed", exit_code: 2, output_tail: "uv.lock needs to be updated" })
+  expect(result.notes).toEqual(["uv sync --frozen failed."])
   expect(calls).toHaveLength(1)
   expect(removed).toEqual(["prq-tests-setup-77-2"])
 })
@@ -127,7 +128,7 @@ test("setup has network under runc, and the test run has none under gVisor with 
   const setup = setupArgs("s", "/x/trusted", config.image)
   expect(flag(setup, "--runtime")).toEqual(["runc"])
   expect(flag(setup, "--network")).toEqual(["bridge"])
-  expect(flag(setup, "--env")).toEqual(["HOME=/tmp", "UV_CACHE_DIR=/tmp/uv-cache"])
+  expect(flag(setup, "--env")).toEqual(["HOME=/tmp", "UV_CACHE_DIR=/tmp/uv-cache", "UV_PYTHON_DOWNLOADS=never"])
   expect(setup.slice(-3)).toEqual([config.image, "-c", "exec 2>&1; uv sync --frozen"])
   const run = testArgs("r", "/x/head", config.image, config.run)
   for (const [key, value] of Object.entries({ runtime: "runsc-prq", network: "none", "cap-drop": "ALL", "pids-limit": "128", memory: "1g", "memory-swap": "1g", label: "prq.review=1" })) {
@@ -186,13 +187,13 @@ test.skipIf(!hosted)("the test container runs under gVisor without network and w
   await mkdir(dir)
   await writeFile(join(dir, "input"), "from the PR head\n")
   const name = `prq-tests-run-${crypto.randomUUID()}`
-  const command = "cat input; echo ok > written; if wget -q -T 3 -O /dev/null http://1.1.1.1; then echo online; fi; touch /etc/x || echo read-only; exit 7"
+  const command = "cat input; echo ok > written; if wget -q -T 3 -O /dev/null http://1.1.1.1; then echo online; fi; awk '$2 == \"/\" { print \"root \" $4 }' /proc/mounts; exit 7"
   try {
     const ran = await Effect.runPromise(Effect.acquireUseRelease(Effect.succeed(name), () => hostDocker.run(testArgs(name, dir, "busybox:1.37", command), 30_000), hostDocker.remove))
     const text = tailText(ran.tail)
     expect({ code: ran.code, timedOut: ran.timedOut }).toEqual({ code: 7, timedOut: false })
     expect(text).toContain("from the PR head")
-    expect(text).toContain("read-only")
+    expect(text).toMatch(/^root ro(,|$)/m)
     expect(text).not.toContain("online")
     expect((await stat(join(dir, "written"))).uid).toBe(process.getuid?.() ?? -1)
     expect((await Effect.runPromise(docker(["ps", "-aq", "--filter", `name=${name}`]))).stdout.trim()).toBe("")
