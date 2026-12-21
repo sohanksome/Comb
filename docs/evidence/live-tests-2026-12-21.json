@@ -1,0 +1,79 @@
+{
+  "version": 1,
+  "outcome": {
+    "_tag": "reviewed",
+    "criteria": [
+      {
+        "id": "problem_stated",
+        "status": "pass",
+        "evidence": "Your Problem section says `get_feed` always scrolled up to 12 times, waiting about 12 s each, with no way to stop sooner."
+      },
+      {
+        "id": "problem_impact",
+        "status": "pass",
+        "evidence": "You name who is affected: someone who asks their AI assistant for a quick look at their feed and has to wait the full time."
+      },
+      {
+        "id": "problem_issue_link",
+        "status": "pass",
+        "evidence": "Your description contains `Closes #2`."
+      },
+      {
+        "id": "summary_filled",
+        "status": "pass",
+        "evidence": "The `## Summary` section has content."
+      },
+      {
+        "id": "summary_what",
+        "status": "pass",
+        "evidence": "Your Summary names the new optional `max_scrolls` parameter (1 to 12, default 12) and how it flows from `linkedin_mcp_server/tools/feed.py` through `LinkedInExtractor.extract_feed` to the feed reader's scroll loop."
+      },
+      {
+        "id": "summary_matches_diff",
+        "status": "pass",
+        "evidence": "The diff changes `tools/feed.py`, `linkedin/extractor.py` and `linkedin/feed.py` to thread `max_scrolls` into the loop (`scroll_limit = max_scrolls if max_scrolls is not None else _MAX_SCROLLS`), which matches your Summary. The regenerated fixtures and `changelog.d/1530.feat.md` that you mention are also in the diff."
+      },
+      {
+        "id": "verification_filled",
+        "status": "pass",
+        "evidence": "The `## Verification` section has content."
+      },
+      {
+        "id": "verification_how",
+        "status": "pass",
+        "evidence": "You say `uv run pytest` passed, name the four test files, and describe a manual `get_feed(max_scrolls=3)` call that returned sooner and with fewer posts."
+      },
+      {
+        "id": "verification_tests",
+        "status": "pass",
+        "evidence": "`test_max_scrolls_lowers_the_ceiling` in `tests/linkedin/test_feed.py` checks that the scroll loop wheels exactly `max_scrolls` times, and `tests/test_tools.py` covers pass-through, the None default and rejection of 0 and 13. Comb's offline run of the ceiling test on the PR head passed."
+      },
+      {
+        "id": "verification_media",
+        "status": "n/a",
+        "evidence": "You add a tool parameter and change no page, screen or rendered documentation such as README.md or docs/docker-hub.md."
+      }
+    ]
+  },
+  "agent": {
+    "kind": "claude",
+    "version": "unknown"
+  },
+  "herdr": {
+    "version": "0.9.5",
+    "manifest": "unknown"
+  },
+  "model": "claude-opus-5-5",
+  "usage": {
+    "input_tokens": 12,
+    "cache_creation_input_tokens": 30027,
+    "cache_read_input_tokens": 84506,
+    "output_tokens": 2022
+  },
+  "durations_ms": {
+    "snapshot": 890,
+    "tests": 16552,
+    "judge": 25661,
+    "total": 44254
+  }
+}

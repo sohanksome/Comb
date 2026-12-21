@@ -1,0 +1,78 @@
+{
+  "version": 1,
+  "outcome": {
+    "_tag": "reviewed",
+    "criteria": [
+      {
+        "id": "problem_stated",
+        "status": "pass",
+        "evidence": "Your Problem section says `get_feed` always scrolled up to 12 times, waited about 12 s per scroll, and could not be told to stop sooner."
+      },
+      {
+        "id": "problem_impact",
+        "status": "pass",
+        "evidence": "You name who is affected (someone asking their AI assistant for a quick look at their feed) and what it costs them (waiting the full time, with no way to get a faster answer)."
+      },
+      {
+        "id": "problem_issue_link",
+        "status": "pass",
+        "evidence": "Your description has 'Closes #2'."
+      },
+      {
+        "id": "summary_filled",
+        "status": "pass",
+        "evidence": "The `## Summary` section has content."
+      },
+      {
+        "id": "summary_what",
+        "status": "pass",
+        "evidence": "Your Summary describes the new optional `max_scrolls` parameter (1 to 12, default 12) and how it travels from `linkedin_mcp_server/tools/feed.py` through `LinkedInExtractor.extract_feed` to the feed reader's scroll loop."
+      },
+      {
+        "id": "summary_matches_diff",
+        "status": "pass",
+        "evidence": "The behaviour changes in the diff are in `tools/feed.py`, `linkedin/extractor.py` and `linkedin/feed.py` (`scroll_limit` replaces `_MAX_SCROLLS`), and your Summary covers all three. The fixtures and changelog fragment it mentions are also in the diff."
+      },
+      {
+        "id": "verification_filled",
+        "status": "pass",
+        "evidence": "The `## Verification` section has content."
+      },
+      {
+        "id": "verification_how",
+        "status": "pass",
+        "evidence": "You say `uv run pytest` passed and name the four test files with new tests. You also describe a manual `get_feed(max_scrolls=3)` call and what you saw: a faster answer with fewer posts."
+      },
+      {
+        "id": "verification_tests",
+        "status": "pass",
+        "evidence": "`test_max_scrolls_lowers_the_ceiling` in `tests/linkedin/test_feed.py` checks that only 3 wheel scrolls happen. `tests/test_tools.py` adds tests for passing the value through, the `None` default and rejecting 0 and 13, and `test_facade_results.py` checks the extractor hands the value to `FeedReader`."
+      },
+      {
+        "id": "verification_media",
+        "status": "n/a",
+        "evidence": "Your PR adds a tool parameter and changes no page, screen or rendered documentation; README.md and docs/ are unchanged."
+      }
+    ]
+  },
+  "agent": {
+    "kind": "claude",
+    "version": "unknown"
+  },
+  "herdr": {
+    "version": "0.9.5",
+    "manifest": "unknown"
+  },
+  "model": "claude-opus-5-5",
+  "usage": {
+    "input_tokens": 12,
+    "cache_creation_input_tokens": 30999,
+    "cache_read_input_tokens": 83789,
+    "output_tokens": 1794
+  },
+  "durations_ms": {
+    "snapshot": 978,
+    "judge": 25809,
+    "total": 27724
+  }
+}
