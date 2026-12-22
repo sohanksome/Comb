@@ -1,5 +1,5 @@
 import type { Criteria, Part, Point, Priority } from "./criteria.ts"
-import type { CriterionResult, Failed } from "./outcome.ts"
+import type { CriterionResult, Failed, TestOutcome } from "./outcome.ts"
 import type { Sha } from "./schema.ts"
 
 export const MARKER = "<!-- comb-review -->"
@@ -19,6 +19,7 @@ export type ReviewComment = {
   readonly headSha: Sha
   readonly trustedSha: Sha
   readonly requestedBy: string
+  readonly tests?: TestOutcome
 }
 
 export type RenderReview = (comment: ReviewComment) => string
@@ -182,6 +183,28 @@ const headline = (title: string) => {
   return /[.!?…]$/.test(shown) ? shown : `${shown}.`
 }
 
+const TESTS_ALERT: Readonly<Partial<Record<TestOutcome["status"], string>>> = {
+  failed: "Ready for human review, but the tests failed.",
+  timeout: "Ready for human review, but the tests timed out.",
+}
+
+const testsLine = ({ command, status, exit_code }: TestOutcome) => {
+  const code = `\`${literal(command)}\``
+  const how = `Comb ran ${code} on the PR head, without network and with the default branch's dependencies.`
+  switch (status) {
+    case "passed":
+      return `**Tests passed.** ${how}`
+    case "failed":
+      return `**Tests failed${exit_code === undefined ? "" : ` with exit code ${exit_code}`}.** ${how}`
+    case "timeout":
+      return `**Tests timed out.** ${how}`
+    case "setup_failed":
+      return `**Tests did not run.** Comb could not install the default branch's dependencies for ${code}.`
+    case "unavailable":
+      return `**Tests did not run.** Comb could not start ${code}.`
+  }
+}
+
 const plural = (n: number, one: string, many: string) => `${n} ${n === 1 ? one : many}`
 
 const render = (comment: ReviewComment, layout: Layout): string => {
@@ -204,15 +227,18 @@ const render = (comment: ReviewComment, layout: Layout): string => {
 
   const lines = [MARKER, "<h3>🐝 Comb review</h3>", ""]
   const first = stings[0]
+  const alert = comment.tests && TESTS_ALERT[comment.tests.status]
+  const ready = (type: string) => [`> [!${alert === undefined ? type : "WARNING"}]`, `> **${alert ?? "Ready for human review."}**`].join("\n")
   if (first) lines.push("> [!CAUTION]", `> **Changes requested.** ${headline(first.result.title)}`)
-  else if (polish) lines.push("> [!NOTE]", `> **Ready for human review.** ${plural(polish, "polish suggestion", "polish suggestions")} below.`)
-  else if (apply === 1) lines.push("> [!TIP]", "> **Ready for human review.** The 1 check that applies is met.")
-  else lines.push("> [!TIP]", `> **Ready for human review.** All ${apply} checks that apply are met.`)
+  else if (polish) lines.push(`${ready("NOTE")} ${plural(polish, "polish suggestion", "polish suggestions")} below.`)
+  else if (apply === 1) lines.push(`${ready("TIP")} The 1 check that applies is met.`)
+  else lines.push(`${ready("TIP")} All ${apply} checks that apply are met.`)
   lines.push(
     "",
     `<code>${STING} ${plural(stings.length, "sting", "stings")}</code>&nbsp; <code>${POLISH} ${polish} polish</code>&nbsp; <code>${apply} of ${plural(rows.length, "check", "checks")} ${apply === 1 ? "applies" : "apply"}</code>`,
     "",
   )
+  if (comment.tests) lines.push(testsLine(comment.tests), "")
 
   const shown = findings.slice(0, layout.findings)
   for (const priority of PRIORITIES) {

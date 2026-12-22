@@ -201,3 +201,19 @@ test("a bot comment with the retired marker is left alone", async () => {
   expect(w.comments[0]).toEqual(retired)
   expect(w.comments[1]!.body).toStartWith(MARKER)
 })
+
+// AI-written.
+test("the comment gets the test outcome from the result, and none when no tests ran", async () => {
+  const shown: unknown[] = []
+  const publisher: Publisher = {
+    ...doubles,
+    renderReview: (comment) => {
+      shown.push(comment.tests)
+      return doubles.renderReview(comment)
+    },
+  }
+  const tests = { command: "pytest -q", status: "failed", exit_code: 1 } as const
+  await send(world(), JSON.stringify({ ...result(), tests }), "https://ci.example/run/1", publisher)
+  await send(world(), JSON.stringify(result()), "https://ci.example/run/2", publisher)
+  expect(shown).toEqual([tests, undefined])
+})

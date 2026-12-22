@@ -63,6 +63,13 @@ export const Infrastructure = Schema.TaggedStruct("infrastructure", {
 export const Outcome = Schema.Union([Reviewed, Infrastructure])
 export type Outcome = typeof Outcome.Type
 
+export const TestOutcome = Schema.Struct({
+  command: Schema.String,
+  status: Schema.Literals(["passed", "failed", "timeout", "setup_failed", "unavailable"]),
+  exit_code: Schema.optionalKey(Schema.Int),
+})
+export type TestOutcome = typeof TestOutcome.Type
+
 const Count = Schema.Int.check(Schema.isGreaterThanOrEqualTo(0))
 
 export const Usage = Schema.Union([
@@ -86,6 +93,7 @@ export const Result = Schema.Struct({
   model: Schema.NonEmptyString,
   usage: Usage,
   durations_ms: Schema.Record(Schema.String, Count),
+  tests: Schema.optionalKey(TestOutcome),
 })
 export type Result = typeof Result.Type
 

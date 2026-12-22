@@ -1,7 +1,7 @@
 import { createHash } from "node:crypto"
 import { Schema } from "effect"
 import { Part } from "./criteria.ts"
-import { CriterionResult, ReviewIdentity } from "./outcome.ts"
+import { CriterionResult, ReviewIdentity, TestOutcome } from "./outcome.ts"
 import { PositiveInt, Repository, Sha } from "./schema.ts"
 
 export const Commit = Schema.Struct({ sha: Sha, message: Schema.String })
@@ -14,9 +14,7 @@ export const Omitted = Schema.Struct({
 })
 
 export const TestRun = Schema.Struct({
-  command: Schema.String,
-  status: Schema.Literals(["passed", "failed", "timeout", "setup_failed", "unavailable"]),
-  exit_code: Schema.optionalKey(Schema.Int),
+  ...TestOutcome.fields,
   duration_ms: Schema.Int.check(Schema.isGreaterThanOrEqualTo(0)),
   output_tail: Schema.String,
   notes: Schema.Array(Schema.String),

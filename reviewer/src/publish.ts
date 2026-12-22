@@ -89,6 +89,7 @@ export const publish = (input: PublishInput, { descriptionDigest, renderFailure,
       headSha: result.review.head_sha,
       trustedSha: result.review.trusted_sha,
       requestedBy: trigger.author,
+      ...(result.tests === undefined ? {} : { tests: result.tests }),
     })
     return yield* write(body, "review", "reviewed")
   })

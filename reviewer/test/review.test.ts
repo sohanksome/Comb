@@ -231,7 +231,7 @@ test("without a test run the review writes the request and result keys it wrote 
 })
 
 // AI-written.
-test("a failed test run reaches request.json and the judge without failing the review", async () => {
+test("a failed test run reaches request.json, the judge and the result without failing the review", async () => {
   const calls: ReviewRequest[] = []
   const asked: ReviewIdentity[] = []
   const tests: TestRun = { command: "pytest -q", status: "failed", exit_code: 1, duration_ms: 40, output_tail: "1 failed", notes: ["dependencies from the default branch"] }
@@ -245,5 +245,6 @@ test("a failed test run reaches request.json and the judge without failing the r
   expect(calls[0]?.tests).toEqual(tests)
   expect(asked.map(({ trusted_sha, head_sha }) => [trusted_sha, head_sha])).toEqual([[trusted, head]])
   expect(result.outcome._tag).toBe("reviewed")
+  expect(result.tests).toEqual({ command: "pytest -q", status: "failed", exit_code: 1 })
   expect(Object.keys(result.durations_ms)).toContain("tests")
 })
