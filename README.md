@@ -80,7 +80,7 @@ Scripts run 2 checks. Claude Code judges 8 against the diff. Configure checks an
 <details>
 <summary>Results</summary>
 
-- **Live trial:** 2 PRs reviewed on `linkedin-mcp-server`; 1 correct suggestion, not yet addressed ([#65](https://github.com/sohanksome/PR-message-quality-assurance-bot/issues/65)).
+- **Live trial:** 2 PRs reviewed on `linkedin-mcp-server`; 1 suggestion, which the maintainer judged wrong ([#65](https://github.com/sohanksome/PR-message-quality-assurance-bot/issues/65)).
 - **User sessions:** 3 participants edited 1 description alone and 1 after a live review ([sessions](docs/outcome_sessions.md)).
 - **Install test:** fresh-clone run ([results](docs/install_results.md)).
 
