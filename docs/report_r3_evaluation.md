@@ -1,6 +1,6 @@
 # R3 Evaluation: does Comb lead to better PR descriptions?
 
-> **Draft, 22 Dec.** Claude Opus 5.6 wrote the text from the recorded evidence. heyvrann still has to confirm the interpretation and choose the next tests in section 6.
+> Claude Opus 5.6 wrote the text from the recorded evidence. heyvrann reviewed it and wrote the next tests in section 6.
 
 **In short:** we can't show that it does. In three user sessions, Comb pointed out all 12 planted faults, but participants fixed only 5 of them. Without Comb they fixed 6 of 12. On two real contributor pull requests (PRs), Comb made one request, and nobody has acted on it. Both samples are too small to say that Comb helps or that it hurts.
 
@@ -66,7 +66,7 @@ Comb's request on [#1630](https://github.com/stickerdaniel/linkedin-mcp-server/p
 
 **Replay (N7).** The replay feeds saved answers for two PRs through Comb's pipeline and compares the results with sohanksome's labels. It agrees on **23 of 24** points, and the same result passed in CI on the demo commit ([run 50596835463](https://github.com/sohanksome/Comb/actions/runs/50596835463)). No model runs in this test. The saved answers were reconstructed from CP2 results, and sohanksome changed 11 of the 24 labels after seeing conflicts with the rules or the pipeline output ([details](../reviewer/test/fixtures/frozen/README.md)). So 23 of 24 shows that the pipeline works, not that Comb is 96% accurate.
 
-**Prompt suite (C5, C6).** These runs did call the model, but through the Python bot in November. It matched our expected results on 88 of 90 points after one rule fix ([prompt_suite.md](prompt_suite.md#round-2-after-the-fix)). Three runs on the same PR agreed on 35 of 36 points ([interim_evaluation.md](interim_evaluation.md#stability-does-the-bot-agree-with-itself)).
+**Prompt suite (C5, C6).** These runs did call the model, but through the Python bot in November. It matched our expected results on 88 of 90 points after one rule fix ([prompt_suite.md](prompt_suite.md#round-2-after-the-fix)). To test stability, we ran it three times on each of four PRs. All three runs agreed on 35 of 36 points, 9 per PR ([interim_evaluation.md](interim_evaluation.md#stability-does-the-bot-agree-with-itself)).
 
 **Missing: we have no prompt suite run on the demo commit.** The suite's runner only calls the Python bot. How often Comb's agent agrees with our expected results, or with itself, is therefore unknown.
 
@@ -94,3 +94,4 @@ Comb's request on [#1630](https://github.com/stickerdaniel/linkedin-mcp-server/p
 1. **Run the prompt suite through Comb**, three times per PR, to measure the agreement and stability we are missing.
 2. **Allow a second review in the sessions.** Comb is meant to be used again after a fix, and P2's result shows why that matters.
 3. **Test the changes made since.** Check whether the new fix texts from #63 lead to more issue links and concrete checks.
+4. **Run more user sessions** with people outside the team, spread evenly over both tasks and both orders. Three participants are too few to tell an effect of Comb from chance.
