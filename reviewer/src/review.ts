@@ -2,11 +2,11 @@ import { chmod, mkdir, readdir } from "node:fs/promises"
 import { join } from "node:path"
 import { Effect } from "effect"
 import { handlers } from "./checks.ts"
-import type { EncodeRequest, PullRequestFacts, ReviewRequest } from "./context.ts"
+import type { EncodeRequest, PullRequestFacts, ReviewRequest, TestRun } from "./context.ts"
 import type { Criteria } from "./criteria.ts"
 import { commits, diff, fetchPullRequest } from "./facts.ts"
 import { authorize, Forge, type Repository } from "./forge/Forge.ts"
-import type { InfrastructureReason, Outcome, Result, ReviewIdentity, RunIdentity } from "./outcome.ts"
+import type { InfrastructureReason, Outcome, Result, ReviewIdentity, RunIdentity, TestOutcome } from "./outcome.ts"
 import { REQUEST_PATH } from "./prompt.ts"
 import { merge, prepare, type Preparation } from "./replay.ts"
 import { collect, type ReportLimits } from "./report.ts"
@@ -36,6 +36,7 @@ export type ReviewInput = {
   readonly encodeRequest: EncodeRequest
   readonly prepareWith: Preparation
   readonly judge: Judge
+  readonly runTests?: (review: ReviewIdentity) => Effect.Effect<TestRun>
 }
 
 const snapshotReason = (error: SnapshotError): InfrastructureReason =>
@@ -47,6 +48,7 @@ export const review = (input: ReviewInput) =>
     const { run, repo } = input
     const started = Date.now()
     const durations: Record<string, number> = {}
+    let tests: TestOutcome | undefined
     const lap = (name: string, since: number) => {
       durations[name] = Date.now() - since
     }
@@ -68,6 +70,7 @@ export const review = (input: ReviewInput) =>
         model: judged?.model ?? input.model,
         usage: judged?.usage ?? "unknown",
         durations_ms: durations,
+        ...(tests === undefined ? {} : { tests }),
       }
     }
     const infrastructure = (reason: InfrastructureReason, detail: string): Outcome => ({ _tag: "infrastructure", reason, detail })
@@ -105,7 +108,15 @@ export const review = (input: ReviewInput) =>
     if (prepared._tag === "Failure") {
       return result(trigger.author, null, infrastructure(snapshotReason(prepared.failure), prepared.failure.detail))
     }
-    const { facts, request } = prepared.success
+    const { facts } = prepared.success
+    const testsStarted = Date.now()
+    const testRun = input.runTests === undefined ? undefined : yield* input.runTests(prepared.success.request.review)
+    const request: ReviewRequest = testRun === undefined ? prepared.success.request : { ...prepared.success.request, tests: testRun }
+    if (testRun !== undefined) {
+      lap("tests", testsStarted)
+      const { command, status, exit_code } = testRun
+      tests = { command, status, ...(exit_code === undefined ? {} : { exit_code }) }
+    }
 
     const written = yield* Effect.result(Effect.tryPromise({
       try: async () => {

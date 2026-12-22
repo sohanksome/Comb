@@ -109,6 +109,29 @@ const only = (changes: Readonly<Record<string, CriterionResult>>) =>
   decodeResults(cleanReport.criteria).map((r) => changes[r.id] ?? r)
 
 // AI-written.
+test("a failed or timed-out test run shows in the comment and replaces the green headline, whatever the agent answered", () => {
+  const failed = renderReview(comment(only({}), { tests: { command: "pytest -q", status: "failed", exit_code: 1 } }))
+  expect(failed).toContain("> [!WARNING]\n> **Ready for human review, but the tests failed.** All 11 checks that apply are met.\n")
+  expect(failed).toContain("\n**Tests failed with exit code 1.** Comb ran `pytest -q` on the PR head, without network and with the default branch's dependencies.\n")
+  const timeout = renderReview(comment(only({}), { tests: { command: "pytest -q", status: "timeout" } }))
+  expect(timeout).toContain("> [!WARNING]\n> **Ready for human review, but the tests timed out.**")
+  expect(renderReview(comment(sample, { tests: { command: "pytest -q", status: "failed", exit_code: 1 } }))).toMatch(/\*\*Changes requested\.\*\*[^]*\*\*Tests failed with exit code 1\.\*\*/)
+})
+
+// AI-written.
+test("a passed run and a run that never started keep the headline and say which it was", () => {
+  const passed = renderReview(comment(only({}), { tests: { command: "pytest -q", status: "passed", exit_code: 0 } }))
+  expect(passed).toContain("> [!TIP]\n> **Ready for human review.** All 11")
+  expect(passed).toContain("\n**Tests passed.** Comb ran `pytest -q`")
+  for (const status of ["setup_failed", "unavailable"] as const) {
+    const body = renderReview(comment(only({}), { tests: { command: "pytest -q", status } }))
+    expect(body).toContain("> [!TIP]")
+    expect(body).toContain("\n**Tests did not run.**")
+    expect(body).not.toContain("Comb ran")
+  }
+})
+
+// AI-written.
 test("a count of one reads as singular", () => {
   const sting = renderReview(comment(only({ summary_filled: { id: "summary_filled", status: "fail", title: "T", evidence: "E.", fix: "F." } })))
   expect(sting).toContain("<code>⬢ 1 sting</code>")

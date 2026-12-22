@@ -21,7 +21,7 @@ A script can check whether a Verification section is empty. To check whether the
 | `/tmp` | Disposable private home, terminal state and scratch space |
 | `/output` | Host writes `request.json` and `diff.patch`; agent writes `report.json`. Bound and distrust all three. |
 
-The first version judges by reading. Never install, build or execute the submission or modify the branch. A self-contained experiment in `/tmp` needs separate limits and acceptance tests before we enable it.
+The agent judges by reading. It never installs, builds or executes the submission or modifies the branch. When the trusted `.prq/config.toml` has a `[tests]` table, Comb runs one fixed test command on the PR head before the agent starts, with dependencies from the trusted revision, under gVisor without network, broker lease or `/output`. The agent reads the bounded result in `request.json` ([decision of 22 Dec](../DECISIONS.md)).
 
 ## N1
 

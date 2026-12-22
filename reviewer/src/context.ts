@@ -1,7 +1,7 @@
 import { createHash } from "node:crypto"
 import { Schema } from "effect"
 import { Part } from "./criteria.ts"
-import { CriterionResult, ReviewIdentity } from "./outcome.ts"
+import { CriterionResult, ReviewIdentity, TestOutcome } from "./outcome.ts"
 import { PositiveInt, Repository, Sha } from "./schema.ts"
 
 export const Commit = Schema.Struct({ sha: Sha, message: Schema.String })
@@ -12,6 +12,14 @@ export const Omitted = Schema.Struct({
   path: Schema.NonEmptyString,
   kind: Schema.Literals(["symlink", "gitlink", "lfs_pointer"]),
 })
+
+export const TestRun = Schema.Struct({
+  ...TestOutcome.fields,
+  duration_ms: Schema.Int.check(Schema.isGreaterThanOrEqualTo(0)),
+  output_tail: Schema.String,
+  notes: Schema.Array(Schema.String),
+})
+export type TestRun = typeof TestRun.Type
 
 export const ReviewRequest = Schema.Struct({
   version: Schema.Literal(1),
@@ -28,10 +36,11 @@ export const ReviewRequest = Schema.Struct({
   scripted: Schema.Array(CriterionResult),
   candidate_path: Schema.Literal("/candidate"),
   report_path: Schema.Literal("/output/report.json"),
+  tests: Schema.optionalKey(TestRun),
 })
 export type ReviewRequest = typeof ReviewRequest.Type
 
-export type PullRequestFacts = Omit<ReviewRequest, "version" | "review" | "diff_path" | "judge" | "scripted" | "candidate_path" | "report_path"> & {
+export type PullRequestFacts = Omit<ReviewRequest, "version" | "review" | "diff_path" | "judge" | "scripted" | "candidate_path" | "report_path" | "tests"> & {
   readonly review: Omit<ReviewIdentity, "description_sha256">
   readonly diff: string
 }
