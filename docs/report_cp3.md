@@ -9,7 +9,7 @@
 | --- | --- | --- | --- |
 | R1 Technical | Daniel | heyvrann | [report_r1_technical.md](report_r1_technical.md) |
 | R2 Design | sohanksome | heyvrann | [report_r2_design.md](report_r2_design.md) |
-| R3 Evaluation | heyvrann | Daniel | **[MISSING: not drafted on 20 Dec]** |
+| R3 Evaluation | heyvrann | Daniel | [report_r3_evaluation.md](report_r3_evaluation.md) |
 | R4 Team process | UGisBusy | Daniel | [report_r4_process.md](report_r4_process.md) |
 
 ## Contributor graph
