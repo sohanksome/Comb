@@ -9,6 +9,10 @@
 <br/>
 <img src="https://img.shields.io/badge/P3-Polish-6E7781?style=flat-square" height="20" alt="P3 Polish">
 
+<details open>
+<summary><b>2 polish suggestions</b></summary>
+<br/>
+
 ⬡ **Say who needs `feature_d()`** &nbsp;<code>Problem</code>
 > You say `demo` lacks `feature_d()`, but not who needs it.
 >
@@ -18,6 +22,8 @@
 > The description links no issue.
 >
 > <kbd>Fix</kbd> Add `Closes #N` or the issue URL.
+
+</details>
 
 <details>
 <summary><b>Prompt for your coding agent</b></summary>
