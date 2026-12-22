@@ -58,9 +58,9 @@ const installs: Step = (dir) => Effect.promise(async () => {
 })
 
 let n = 0
-const go = (docker: Docker) => {
+const go = (docker: Docker, headSha = head) => {
   const dir = join(root, `tests-${++n}`)
-  return { dir, run: runTests({ repoDir: repo, dir, config, run: { run_id: "77", run_attempt: 2 }, trustedSha: trusted, headSha: head }, docker) }
+  return { dir, run: runTests({ repoDir: repo, dir, config, run: { run_id: "77", run_attempt: 2 }, trustedSha: trusted, headSha }, docker) }
 }
 
 // AI-written.
@@ -79,6 +79,32 @@ test("the PR head runs with the trusted .venv and both containers are removed", 
   expect(calls.map(({ deadlineMs }) => deadlineMs)).toEqual([SETUP_MS, 30_000])
   expect(removed).toEqual(["prq-tests-setup-77-2", "prq-tests-run-77-2"])
   expect(await readdir(dir)).toEqual([])
+})
+
+// AI-written.
+test("files the PR marks export-ignore are still part of the test run", async () => {
+  const marked = sh("git switch -qc marked main && mkdir -p tests && printf 'def test_a(): assert False\\n' > tests/test_a.py && printf 'tests/ export-ignore\\n' > .gitattributes && git add -A && git commit -qm marked && git rev-parse HEAD && git switch -q main")
+  const seen: string[] = []
+  const { docker } = fake(installs, (dir) => Effect.promise(async () => {
+    seen.push(...(await readdir(join(dir, "tests"))))
+    return exited(1, "1 failed")
+  }))
+  expect(await Effect.runPromise(go(docker, marked).run)).toMatchObject({ status: "failed" })
+  expect(seen).toEqual(["test_a.py"])
+})
+
+// AI-written.
+test("a filter the PR selects in .gitattributes never runs on the host", async () => {
+  const filtered = sh("git switch -qc filtered main && printf '*.bin filter=probe\\n' > .gitattributes && printf 'raw\\n' > a.bin && git add -A && git commit -qm filtered && git rev-parse HEAD && git switch -q main")
+  sh(`git config filter.probe.smudge "touch '${join(root, "smudged")}'; cat" && git rev-parse HEAD`)
+  const seen: string[] = []
+  const { docker } = fake(installs, (dir) => Effect.promise(async () => {
+    seen.push(await Bun.file(join(dir, "a.bin")).text())
+    return exited(0)
+  }))
+  expect(await Effect.runPromise(go(docker, filtered).run)).toMatchObject({ status: "passed" })
+  expect(seen).toEqual(["raw\n"])
+  expect(await Bun.file(join(root, "smudged")).exists()).toBe(false)
 })
 
 // AI-written.

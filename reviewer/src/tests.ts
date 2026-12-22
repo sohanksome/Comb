@@ -6,6 +6,7 @@ import type { TestRun } from "./context.ts"
 import type { RunIdentity } from "./outcome.ts"
 import { docker, dockerTail, LABEL, RUNTIME, SandboxError, type Streamed } from "./sandbox.ts"
 import type { Sha } from "./schema.ts"
+import { git } from "./snapshot.ts"
 
 export const SETUP_MS = 240_000
 export const TAIL_BYTES = 8 * 1024
@@ -84,23 +85,14 @@ export const tailText = (bytes: Uint8Array) => {
 const fail = (detail: string) => (error: unknown) =>
   new SandboxError({ reason: "runtime_unavailable", detail: `${detail}: ${error instanceof Error ? error.message : String(error)}` })
 
-const extract = (repoDir: string, sha: Sha, target: string) =>
-  Effect.tryPromise({
-    try: async (signal) => {
-      await mkdir(target)
-      const archive = Bun.spawn(["git", "-C", repoDir, "archive", "--format=tar", sha], { signal, stdout: "pipe", stderr: "pipe" })
-      const tar = Bun.spawn(["tar", "-x", "-f", "-", "-C", target], { signal, stdin: archive.stdout, stdout: "ignore", stderr: "pipe" })
-      const [gitError, tarError, gitCode, tarCode] = await Promise.all([
-        new Response(archive.stderr).text(),
-        new Response(tar.stderr).text(),
-        archive.exited,
-        tar.exited,
-      ])
-      if (gitCode !== 0) throw new Error(`git archive: ${gitError.slice(0, 300)}`)
-      if (tarCode !== 0) throw new Error(tarError.slice(0, 300))
-    },
-    catch: fail(`cannot extract ${sha}`),
-  })
+const EMPTY_TREE = "4b825dc642cb6eb9a060e54bf8d69288fbee4904"
+
+const extract = (repoDir: string, sha: Sha, target: string) => {
+  const env = { GIT_INDEX_FILE: `${resolve(target)}.index` }
+  return git(repoDir, ["read-tree", sha], undefined, env).pipe(
+    Effect.andThen(git(repoDir, [`--attr-source=${EMPTY_TREE}`, "checkout-index", "--all", `--prefix=${resolve(target)}/`], undefined, env)),
+  )
+}
 
 const moveVenv = (from: string, to: string) =>
   Effect.tryPromise({
@@ -148,6 +140,6 @@ export const runTests = (input: TestsInput, host: Docker = hostDocker): Effect.E
     return done(ran.code === 0 ? "passed" : "failed", ran.tail, ran.code)
   }).pipe(
     Effect.catch((error) => Effect.succeed(done("unavailable", new Uint8Array(0), undefined, error.detail))),
-    Effect.ensuring(Effect.promise(() => Promise.allSettled([trusted, head].map((dir) => rm(dir, { recursive: true, force: true }))))),
+    Effect.ensuring(Effect.promise(() => Promise.allSettled([trusted, head].flatMap((dir) => [dir, `${dir}.index`]).map((path) => rm(path, { recursive: true, force: true }))))),
   )
 }
