@@ -64,9 +64,9 @@ UGisBusy wrote the session procedure (E1, [#51](https://github.com/sohanksome/PR
 
 | Section | Writer | Checker | State on 24 Dec |
 | --- | --- | --- | --- |
-| R1 Technical | Daniel | heyvrann | Merged, [#71](https://github.com/sohanksome/PR-message-quality-assurance-bot/pull/71) |
+| R1 Technical | Daniel (text by Claude from the code, DECISIONS.md and the user sessions) | heyvrann | Merged, [#71](https://github.com/sohanksome/PR-message-quality-assurance-bot/pull/71) |
 | R2 Design | sohanksome (text by Claude from sohanksome's answers) | heyvrann | Merged, [#62](https://github.com/sohanksome/PR-message-quality-assurance-bot/pull/62) |
-| R3 Evaluation | heyvrann | Daniel | Merged, [#72](https://github.com/sohanksome/PR-message-quality-assurance-bot/pull/72) and [#75](https://github.com/sohanksome/PR-message-quality-assurance-bot/pull/75) |
+| R3 Evaluation | heyvrann (text by Claude from the recorded evidence) | Daniel | Merged, [#72](https://github.com/sohanksome/PR-message-quality-assurance-bot/pull/72) and [#75](https://github.com/sohanksome/PR-message-quality-assurance-bot/pull/75) |
 | R4 Process | UGisBusy (text by Claude from the repository record) | Daniel | Merged, [#64](https://github.com/sohanksome/PR-message-quality-assurance-bot/pull/64) |
 | R8 Assembly | Daniel | heyvrann | [report_cp3.md](report_cp3.md), assembled on 24 Dec |
 
