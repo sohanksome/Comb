@@ -14,8 +14,8 @@ The [plan](cp3_evidence.md#steward-rotation) gave heyvrann, sohanksome and UGisB
 
 | Planned window | Steward | What happened |
 | --- | --- | --- |
-| 13 Dec to 14 Dec noon | heyvrann | Merged the plan ([#35](https://github.com/sohanksome/PR-message-quality-assurance-bot/pull/35), [#36](https://github.com/sohanksome/PR-message-quality-assurance-bot/pull/36)). The reviewer code wasn't ready until 15 Dec. |
-| 14 Dec noon to 15 Dec noon | sohanksome | The four PRs planned for the window (N5 [#44](https://github.com/sohanksome/PR-message-quality-assurance-bot/pull/44), N2 [#49](https://github.com/sohanksome/PR-message-quality-assurance-bot/pull/49), N4 [#52](https://github.com/sohanksome/PR-message-quality-assurance-bot/pull/52), E1 [#51](https://github.com/sohanksome/PR-message-quality-assurance-bot/pull/51)) all opened after it ended, on 15 and 16 Dec. sohanksome reviewed them on 16 and 17 Dec and merged #49 on 17 Dec, and recorded the turn in DECISIONS.md on 20 Dec ([#66](https://github.com/sohanksome/PR-message-quality-assurance-bot/pull/66)). |
+| 13 Dec to 14 Dec noon | heyvrann | Merged the plan ([#36](https://github.com/sohanksome/PR-message-quality-assurance-bot/pull/36)). [#35](https://github.com/sohanksome/PR-message-quality-assurance-bot/pull/35) was merged on 12 Dec, before the window. The reviewer code wasn't ready until 15 Dec. |
+| 14 Dec noon to 15 Dec noon | sohanksome | The four PRs planned for the window (N5 [#44](https://github.com/sohanksome/PR-message-quality-assurance-bot/pull/44), N2 [#49](https://github.com/sohanksome/PR-message-quality-assurance-bot/pull/49), N4 [#52](https://github.com/sohanksome/PR-message-quality-assurance-bot/pull/52), E1 [#51](https://github.com/sohanksome/PR-message-quality-assurance-bot/pull/51)) all opened after it ended, on 16 Dec. sohanksome reviewed them on 16 and 17 Dec and merged #49 on 17 Dec, and recorded the turn in DECISIONS.md on 20 Dec ([#66](https://github.com/sohanksome/PR-message-quality-assurance-bot/pull/66)). |
 | 15 Dec noon to 16 Dec noon | UGisBusy | Reviewed N1 [#40](https://github.com/sohanksome/PR-message-quality-assurance-bot/pull/40) and N3a [#41](https://github.com/sohanksome/PR-message-quality-assurance-bot/pull/41) on 16 Dec, and approved N6 [#42](https://github.com/sohanksome/PR-message-quality-assurance-bot/pull/42), [#43](https://github.com/sohanksome/PR-message-quality-assurance-bot/pull/43), N3b [#45](https://github.com/sohanksome/PR-message-quality-assurance-bot/pull/45) and N8 [#46](https://github.com/sohanksome/PR-message-quality-assurance-bot/pull/46) on 16 and 17 Dec. heyvrann merged them. UGisBusy merged [#55](https://github.com/sohanksome/PR-message-quality-assurance-bot/pull/55) on 17 Dec. |
 | 16 Dec noon to 24 Dec | Daniel, with heyvrann for Daniel's PRs | heyvrann merged Daniel's PRs, as planned (14 PRs, 16 to 18 Dec). Daniel merged N7 [#50](https://github.com/sohanksome/PR-message-quality-assurance-bot/pull/50), N4 [#52](https://github.com/sohanksome/PR-message-quality-assurance-bot/pull/52) and [#56](https://github.com/sohanksome/PR-message-quality-assurance-bot/pull/56) on 17 Dec, R6 [#60](https://github.com/sohanksome/PR-message-quality-assurance-bot/pull/60) on 18 Dec, sohanksome's [#61](https://github.com/sohanksome/PR-message-quality-assurance-bot/pull/61) and [#63](https://github.com/sohanksome/PR-message-quality-assurance-bot/pull/63) on 19 Dec, and E1 [#51](https://github.com/sohanksome/PR-message-quality-assurance-bot/pull/51) and [#66](https://github.com/sohanksome/PR-message-quality-assurance-bot/pull/66) on 20 Dec. |
 
@@ -26,7 +26,7 @@ The rotation didn't go as planned. The code arrived later than the windows assum
 
 ### Code and reviews since CP2
 
-**Cutoff:** this table records reviews and merges up to 20 Dec. The last PR it includes is [#66](https://github.com/sohanksome/PR-message-quality-assurance-bot/pull/66). Later PRs aren't recorded here; report PRs go in the [Report writing](#report-writing) table.
+**Cutoff:** this table records reviews and merges up to 20 Dec. The last PR it includes is [#66](https://github.com/sohanksome/PR-message-quality-assurance-bot/pull/66). Later PRs aren't recorded here; report PRs go in the [Report writing](#report-writing) table. Merged after #66: README changes in [#67](https://github.com/sohanksome/Comb/pull/67), and reviewer code in [#68](https://github.com/sohanksome/Comb/pull/68) (heyvrann), [#69](https://github.com/sohanksome/Comb/pull/69) and [#70](https://github.com/sohanksome/Comb/pull/70) (Daniel).
 
 | Person | Merged code PRs | Other merged PRs | Reviews |
 | --- | --- | --- | --- |
@@ -69,8 +69,6 @@ UGisBusy wrote the session procedure (E1, [#51](https://github.com/sohanksome/PR
 | R3 Evaluation | heyvrann | Daniel | Merged, [#72](https://github.com/sohanksome/PR-message-quality-assurance-bot/pull/72) and [#75](https://github.com/sohanksome/PR-message-quality-assurance-bot/pull/75) |
 | R4 Process | UGisBusy (text by Claude from the repository record) | Daniel | Merged, [#64](https://github.com/sohanksome/PR-message-quality-assurance-bot/pull/64) |
 | R8 Assembly | Daniel | heyvrann | [report_cp3.md](report_cp3.md), assembled on 24 Dec |
-
-Daniel updates this table with the report PRs and confirms each section's writer when assembling R8.
 
 ## 3. How review changed the code
 

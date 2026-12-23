@@ -26,7 +26,7 @@ The user sessions in this report ran before all three changes. All other merges 
 
 ![Contributors to sohanksome/Comb on 24 Dec 2026: stickerdaniel 100 commits, UGisBusy 48, sohanksome 32, heyvrann 20](media/contributors-2026-12-24.png)
 
-Taken on 24 Dec. The graph counts commits on `main` without merge commits. It doesn't show reviews or steward turns, so we link the code PR, the full revision cycle and the steward turns of each member in the [evidence table](cp3_evidence.md#individual-evidence).
+Taken on 24 Dec. The graph counts commits on `main` without merge commits. GitHub lists `claude` and `codex` because commits name them as co-authors. It doesn't show reviews or steward turns, so we link the code PR, the full revision cycle and the steward turns of each member in the [evidence table](cp3_evidence.md#individual-evidence).
 
 ## Appendix: links
 

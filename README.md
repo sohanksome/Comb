@@ -140,17 +140,17 @@ For code, start only when **Needs** has merged into `main`. For other tasks, col
 | 19, 18:00 | **E3** Count real contributor responses on `linkedin-mcp-server` and record gaps | Daniel | heyvrann | Authorized live evidence | ✓ [#65](https://github.com/sohanksome/PR-message-quality-assurance-bot/issues/65) |
 | 20 | **R3** Compare outcomes, final prompt tests and replay results. Report limits. | heyvrann | Daniel | E2, E3, N7, tested build | ✓ [#72](https://github.com/sohanksome/PR-message-quality-assurance-bot/pull/72) and [#75](https://github.com/sohanksome/PR-message-quality-assurance-bot/pull/75) |
 | 20 | **R4** Credit code and writing. Collect four accounts and agree on three changes. | UGisBusy | Daniel | PRs, team notes, retrospective | ✓ [#64](https://github.com/sohanksome/PR-message-quality-assurance-bot/pull/64) |
-| 20–23 | **R8** Assemble one PDF. Add demo SHA, sources and submission-day contributor graph. | Daniel | heyvrann | R1–R4, then F1 | ✓ [Report](docs/report_cp3.md), PDF in E3 zip |
+| 20–23 | **R8** Assemble one PDF. Add demo SHA, sources and submission-day contributor graph. | Daniel | heyvrann | R1–R4, then F1 | ✓ [Report](docs/report_cp3.md) |
 
 ### Present and submit
 
 | By | Task | Owner | Check | Needs | Proof |
 | --- | --- | --- | --- | --- | --- |
 | 16–17 | **R5** Finish the [A2 poster](docs/cp3_evidence.md#poster-and-presentation) by 22:00 on 16 Dec. Print free at the department shop by 17 Dec. | sohanksome | Daniel | Choice, verified results | ✓ [#38](https://github.com/sohanksome/PR-message-quality-assurance-bot/pull/38), printed 17 Dec |
-| 19 | **R7** Record a [five-minute video](docs/cp3_evidence.md#demo-video) with two simultaneous users | Daniel, heyvrann | UGisBusy, sohanksome | Working build, early results, retrospective | In the zip on E3 |
+| 19 | **R7** Record a [five-minute video](docs/cp3_evidence.md#demo-video) with two simultaneous users | Daniel, heyvrann | UGisBusy, sohanksome | Working build, early results, retrospective | Goes into the E3 zip on 24 Dec |
 | 21 | **F1** Set up by 10:20. Present together. Each votes for three other groups before noon. | All four | Daniel | R5 print, tested demo SHA | ✓ Presented 21 Dec |
 | 23 | **P1** Evaluate the other three teammates privately on E3 | Each member | Self | PR and review links | ⬜ |
-| 23 evening | **Z1** Verify and upload [one team ZIP](docs/cp3_evidence.md#submission) to E3 | Daniel | heyvrann | R7, R8, final audit | On E3 (course platform), 24 Dec |
+| 23 evening | **Z1** Verify and upload [one team ZIP](docs/cp3_evidence.md#submission) to E3 | Daniel | heyvrann | R7, R8, final audit | Due on E3 on 24 Dec |
 
 **[CP3](https://csic30216-fall26.denniswang.net/project/cp3/) and individual peer evaluations are due Thu 24 Dec, 23:59 Taipei.** Report on the version shown at the [final presentation](https://csic30216-fall26.denniswang.net/project/final-presentation/) on 21 Dec. The video pair and other assignments above are proposals until confirmed.
 
