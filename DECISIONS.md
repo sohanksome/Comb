@@ -175,3 +175,13 @@
 **Why:** The agent can only guess from reading whether the changed tests pass. A fixed command from the trusted config gives it a test result without a shell, and dependency changes in the PR never get installed.\
 **Alternative rejected:** A shell for the agent, a setup command from the config, and installing the PR's own dependencies.\
 **Led by:** Daniel
+
+## 2026-12-23 — CP3 code steward turn of heyvrann, recorded late
+**What:** My [proposed window](docs/cp3_evidence.md#steward-rotation) was 13 Dec, once the plan was confirmed, to 14 Dec noon, for N0, N1, N3a and N6. Only the plan (#36) was merged in the window. N0 came before it, the PRs for N1, N3a and N6 opened on 15 Dec, after it, and this record comes on 23 Dec.
+1. **N0** ([#35](https://github.com/sohanksome/PR-message-quality-assurance-bot/pull/35)): [raised that Anthropic's terms don't allow the CLIProxyAPI setup](https://github.com/sohanksome/PR-message-quality-assurance-bot/pull/35#issuecomment-7649176419), then [approved](https://github.com/sohanksome/PR-message-quality-assurance-bot/pull/35#pullrequestreview-6312431689) and merged on 12 Dec
+2. **CP3 plan** ([#36](https://github.com/sohanksome/PR-message-quality-assurance-bot/pull/36)): [approved](https://github.com/sohanksome/PR-message-quality-assurance-bot/pull/36#pullrequestreview-6320537235) and merged on 13 Dec
+3. **N1** ([#40](https://github.com/sohanksome/PR-message-quality-assurance-bot/pull/40)): [approved](https://github.com/sohanksome/PR-message-quality-assurance-bot/pull/40#pullrequestreview-6364821715) with two comments (duplicate point ids, CI workflow hardening) and merged on 16 Dec
+4. **N3a** ([#41](https://github.com/sohanksome/PR-message-quality-assurance-bot/pull/41)): [approved with three comments](https://github.com/sohanksome/PR-message-quality-assurance-bot/pull/41#pullrequestreview-6365383861) (repeat-point test, unused `request.json`, `n/a` without `na_if`), then [rechecked the fixes on `e9c1f14`](https://github.com/sohanksome/PR-message-quality-assurance-bot/pull/41#pullrequestreview-6366373994) and merged on 16 Dec
+5. **N6** ([#42](https://github.com/sohanksome/PR-message-quality-assurance-bot/pull/42)): [approved by UGisBusy](https://github.com/sohanksome/PR-message-quality-assurance-bot/pull/42#pullrequestreview-6367213823) on 16 Dec, not reviewed by me; I merged it on 17 Dec
+
+**Led by:** heyvrann
