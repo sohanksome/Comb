@@ -1,5 +1,7 @@
 # R1 Technical: how Comb runs your coding agent on a pull request
 
+> Daniel is the mind behind this design, made the decisions ([DECISIONS.md:96-150](https://github.com/sohanksome/Comb/blob/777a62ff751fd6c7504c316b6a991e5b688ae6a9/DECISIONS.md?plain=1#L96-L150)) and set the direction of the text ([#71](https://github.com/sohanksome/Comb/pull/71)). Claude Opus 5.5 and 5.6 wrote it from the code, DECISIONS.md and the user sessions.
+
 Comb runs a repository's own coding agent on a pull request (PR) inside a gVisor sandbox on the GitHub Actions runner. The maintainer decides what it reviews by writing plain-language checks about the code, tests or description in `.prq/criteria.json` ([README.md:15](https://github.com/sohanksome/Comb/blob/ca911e7aa0dd0b44493171242830b0afcfea867e/README.md?plain=1#L15)). When a maintainer comments `/review`, Comb posts one comment with the failed checks, their evidence and one fix each ([render.ts:205-237](https://github.com/sohanksome/Comb/blob/777a62ff751fd6c7504c316b6a991e5b688ae6a9/reviewer/src/render.ts#L205-L237)). The maintainer still decides whether to merge ([render.ts:250](https://github.com/sohanksome/Comb/blob/777a62ff751fd6c7504c316b6a991e5b688ae6a9/reviewer/src/render.ts#L250)).
 
 ## The architecture

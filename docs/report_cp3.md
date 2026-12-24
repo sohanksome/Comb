@@ -37,7 +37,7 @@ Taken on 24 Dec. The graph counts commits on `main` without merge commits. GitHu
 - Install guide and results: [install_guide.md](install_guide.md), [install_results.md](install_results.md)
 - User sessions: [outcome_sessions.md](outcome_sessions.md)
 - Live trial on linkedin-mcp-server (E3): https://github.com/sohanksome/Comb/issues/65
-- Demo video: `Group24_DemoVideo.mp4` in the submitted zip. An AI agent plays both roles in the demo part, from Daniel's GitHub account.
+- Demo video: `Group24_DemoVideo.mp4` in the submitted zip. The input and the decisions come from Daniel. A clone of Daniel's voice narrates, and an AI agent does the clicking in the demo from Daniel's GitHub account.
 - All other sources cited in R1 to R4: [listed below](#sources-cited-in-r1-to-r4)
 
 ## Sources cited in R1 to R4
