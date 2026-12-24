@@ -5,6 +5,16 @@
 **Demo commit on `main`:** [`777a62f`](https://github.com/sohanksome/Comb/commit/777a62ff751fd6c7504c316b6a991e5b688ae6a9)
 **Fixes after 21 Dec:** [listed below](#changes-after-the-presentation-on-21-dec)
 
+## What Comb is
+
+Comb runs a coding agent in your repository and reviews pull requests by your rules. The maintainer writes the checks in plain language in one file, `.prq/criteria.json`: about code, tests, UI details, descriptions or anything else the agent can read in the repository ([README](../README.md#setup-and-use)).
+
+- **Coding agents:** Comb drives the agent through its normal terminal, so it isn't tied to one product. In our prototype, Claude Code, Codex, Pi and OpenCode each returned a valid review ([experiment E3](reviewer_experiments.md#which-parts-ran-together)). The demo commit ships with Claude Code.
+- **The case we finished:** checking pull request descriptions. We picked one case so that we could finish and test it. The user sessions, the live trial and the demo video cover this case.
+- **Open:** nobody has evaluated Comb with checks on code or UI details yet.
+
+## Sections
+
 | Section | Writer | Checker | File |
 | --- | --- | --- | --- |
 | R1 Technical | Daniel | heyvrann | [report_r1_technical.md](report_r1_technical.md) |
@@ -20,7 +30,7 @@ This report describes the version we presented, commit [`777a62f`](https://githu
 - [#70](https://github.com/sohanksome/Comb/pull/70), merged 22 Dec at 14:43: a maintainer can set one test command. Comb runs it on the PR's code before the agent starts, in a container without network, and shows the result in the review comment.
 - [#68](https://github.com/sohanksome/Comb/pull/68), merged 22 Dec at 22:20: Polish findings are folded under their badge, so the findings to fix first stand out. They stay open when there is nothing else to read.
 
-The user sessions in this report ran before all three changes. All other merges since `777a62f` changed only documentation.
+The user sessions in this report ran before all three changes. All other merges since `777a62f` changed only documentation. If a linked file on `main` differs from this report, the report is newer.
 
 ## Contributor graph
 
@@ -37,7 +47,7 @@ Taken on 24 Dec. The graph counts commits on `main` without merge commits. GitHu
 - Install guide and results: [install_guide.md](install_guide.md), [install_results.md](install_results.md)
 - User sessions: [outcome_sessions.md](outcome_sessions.md)
 - Live trial on linkedin-mcp-server (E3): https://github.com/sohanksome/Comb/issues/65
-- Demo video: `Group24_DemoVideo.mp4` in the submitted zip. The input and the decisions come from Daniel. A clone of Daniel's voice narrates, and an AI agent does the clicking in the demo from Daniel's GitHub account.
+- Demo video: `Group24_DemoVideo.mp4` in the submitted zip. The input and the decisions come from Daniel. The narration uses a clone of Daniel's voice, and an AI agent plays both roles in the demo, because no second person was available.
 - All other sources cited in R1 to R4: [listed below](#sources-cited-in-r1-to-r4)
 
 ## Sources cited in R1 to R4
