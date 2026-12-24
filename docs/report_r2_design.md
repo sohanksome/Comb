@@ -1,6 +1,6 @@
 # R2 Design: what users showed us, and what we changed
 
-> **Draft, 19 Dec.** Claude Opus 5.5 wrote the text from sohanksome's answers; the decisions in sections 1, 3 and 4 are sohanksome's. E2 session P4 is still to come and gets added by 20 Dec. R3 owns the numbers, so this section only uses observations.
+> Claude Opus 5.5 wrote the text from sohanksome's answers; the decisions in sections 1, 3 and 4 are sohanksome's. R3 owns the numbers, so this section only uses observations.
 
 We have two kinds of evidence, and we keep them apart:
 
@@ -28,7 +28,7 @@ These came from the team's design work rather than from a single test, but they 
 
 | Observation (P1, P2, P3) | What it means for the design |
 | --- | --- |
-| All three participants fixed the P1 finding, the wrong fact in the Summary, and none disagreed with it. P3 still named that contradiction as the unclear part of the task. | The Fix first finding works as intended: evidence from the diff plus a concrete fix led to a correct edit. |
+| P1 and P3 fixed the P1 finding, the wrong fact in the Summary. P2 removed the 0-based claim but wrote "Pages are counted from none", a new wrong value, so it was scored as not fixed. None of the three disagreed with the finding. P3 still named that contradiction as the unclear part of the task. | Evidence from the diff plus a concrete fix led to a correct edit in two of three sessions. P2 acted on the finding but didn't write the 1-based value its fix gave, so following a fix doesn't guarantee the new fact is right. |
 | P1 and P2 didn't fix "Verification names no concrete check": both said they hadn't run the code, and P2 deleted the Verification section. P3 did fix it, naming a test command and a manual check. | In CP2, readers wanted *more* verification. Live, two of three editors couldn't supply results they didn't have. We will change the fix text to say: run the test first, then write what happened. |
 | None of the three linked the issue in the task that had the bot. P1 expected the bot to name the issue; P2 wasn't sure whether to look for one. P3 linked it (`Closes #2`) in the task without the bot, done second. | The bot can't know which issue is right, but its fix ("Add a line such as 'Closes #&lt;issue&gt;'") doesn't say where to look. We will make the fix say where to look: check the repository's Issues tab for the issue this PR solves, then add "Closes #N". |
 | Nobody acted on the "Before/After image" finding on the README change, and P2 didn't understand it. | The polish finding uses project vocabulary without explaining it. Same lesson as the Synthetic prompt in CP2. |
@@ -36,7 +36,7 @@ These came from the team's design work rather than from a single test, but they 
 | P3 saw the bot first, and their later description without the bot had a problem statement, the issue link, the right default and concrete checks. | Participants may carry what the bot taught them into the second task, as the procedure expected. The rotation spreads this across sessions; R3 reports it as a limit. |
 | The review took 2:02, 1:45 and 1:48 to appear. | Acceptable for a 20-minute session; we did not ask participants about it. |
 
-**Limits:** three sessions with two hosts so far. In P1 and P2 the participants posted their edits as PR comments instead of editing the description; in P3 they edited the description, and both editing times ran over the 6-minute limit (see the session notes). P4 is still to come.
+**Limits:** three sessions with two hosts; the planned fourth session (P4) didn't take place. In P1 and P2 the participants posted their edits as PR comments instead of editing the description; in P3 they edited the description, and both editing times ran over the 6-minute limit (see the session notes).
 
 ## 4. What we change next
 
