@@ -10,8 +10,8 @@
 Comb runs a coding agent in your repository and reviews pull requests by your rules. The maintainer writes the checks in plain language in one file, `.prq/criteria.json`: about code, tests, UI details, descriptions or anything else the agent can read in the repository ([README](../README.md#setup-and-use)).
 
 - **Coding agents:** Comb drives the agent through its normal terminal, so it isn't tied to one product. In our prototype, Claude Code, Codex, Pi and OpenCode each returned a valid review ([experiment E3](reviewer_experiments.md#which-parts-ran-together)). The demo commit ships with Claude Code.
-- **The case we finished:** checking pull request descriptions. We picked one case so that we could finish and test it. The user sessions, the live trial and the demo video cover this case.
-- **Open:** nobody has evaluated Comb with checks on code or UI details yet.
+- **The case we finished:** checking pull request descriptions. We picked one case so that we could finish and test it. The user sessions and the live trial cover this case.
+- **Other checks:** in the demo video, Comb reviews a pull request against three checks a maintainer wrote for security, UI components and error messages. It found all three planted mistakes ([prq-spike #11](https://github.com/stickerdaniel/prq-spike/pull/11)). Nobody has evaluated such checks with users yet.
 
 ## Sections
 
@@ -41,7 +41,7 @@ Taken on 24 Dec. The graph counts commits on `main` without merge commits. GitHu
 - Install guide and results: [install_guide.md](install_guide.md), [install_results.md](install_results.md)
 - User sessions: [outcome_sessions.md](outcome_sessions.md)
 - Live trial on linkedin-mcp-server (E3): https://github.com/sohanksome/Comb/issues/65
-- Demo video: `Group24_DemoVideo.mp4` in the submitted zip. The input and the decisions come from Daniel. The narration uses a clone of Daniel's voice, and an AI agent plays both roles in the demo, because no second person was available.
+- Demo video: `Group24_DemoVideo.mp4` in the submitted zip. The input and the decisions come from Daniel. The narration uses a clone of Daniel's voice. An AI agent prepared the demo pull request and started both reviews from Daniel's account, because no second person was available ([prq-spike #11](https://github.com/stickerdaniel/prq-spike/pull/11)).
 - All other sources cited in R1 to R4: [listed below](#sources-cited-in-r1-to-r4)
 
 ## Sources cited in R1 to R4
