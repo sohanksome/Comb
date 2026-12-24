@@ -14,6 +14,17 @@ Comb runs a coding agent in your repository and reviews pull requests by your ru
 - **The case we finished:** checking pull request descriptions. We picked one case so that we could finish and test it. The user sessions and the live trial cover this case.
 - **Other checks:** in the demo video, Comb reviews a pull request against three checks we wrote for security, UI components and error messages. It found all three planted mistakes ([prq-spike #11](https://github.com/stickerdaniel/prq-spike/pull/11)). Nobody has evaluated such checks with users yet.
 
+## What we learned from our own pull requests
+
+Our first check asks whether a description still matches the code. On 24 Dec we looked at this in our own repository. In 39 of our 67 pull requests, we changed code or docs after opening the pull request.
+
+| At the end | Pull requests |
+| --- | --- |
+| The description still fit (25) | [#14](https://github.com/sohanksome/Comb/pull/14), [#15](https://github.com/sohanksome/Comb/pull/15), [#16](https://github.com/sohanksome/Comb/pull/16), [#20](https://github.com/sohanksome/Comb/pull/20), [#21](https://github.com/sohanksome/Comb/pull/21), [#22](https://github.com/sohanksome/Comb/pull/22), [#23](https://github.com/sohanksome/Comb/pull/23), [#25](https://github.com/sohanksome/Comb/pull/25), [#26](https://github.com/sohanksome/Comb/pull/26), [#27](https://github.com/sohanksome/Comb/pull/27), [#29](https://github.com/sohanksome/Comb/pull/29), [#31](https://github.com/sohanksome/Comb/pull/31), [#34](https://github.com/sohanksome/Comb/pull/34), [#36](https://github.com/sohanksome/Comb/pull/36), [#41](https://github.com/sohanksome/Comb/pull/41), [#43](https://github.com/sohanksome/Comb/pull/43), [#44](https://github.com/sohanksome/Comb/pull/44), [#45](https://github.com/sohanksome/Comb/pull/45), [#49](https://github.com/sohanksome/Comb/pull/49), [#50](https://github.com/sohanksome/Comb/pull/50), [#52](https://github.com/sohanksome/Comb/pull/52), [#59](https://github.com/sohanksome/Comb/pull/59), [#67](https://github.com/sohanksome/Comb/pull/67), [#70](https://github.com/sohanksome/Comb/pull/70), [#72](https://github.com/sohanksome/Comb/pull/72) |
+| Something was outdated, missing or wrong (14) | [#9](https://github.com/sohanksome/Comb/pull/9), [#18](https://github.com/sohanksome/Comb/pull/18), [#28](https://github.com/sohanksome/Comb/pull/28), [#30](https://github.com/sohanksome/Comb/pull/30), [#38](https://github.com/sohanksome/Comb/pull/38), [#42](https://github.com/sohanksome/Comb/pull/42), [#46](https://github.com/sohanksome/Comb/pull/46), [#47](https://github.com/sohanksome/Comb/pull/47), [#51](https://github.com/sohanksome/Comb/pull/51), [#62](https://github.com/sohanksome/Comb/pull/62), [#64](https://github.com/sohanksome/Comb/pull/64), [#68](https://github.com/sohanksome/Comb/pull/68), [#71](https://github.com/sohanksome/Comb/pull/71), [#73](https://github.com/sohanksome/Comb/pull/73) |
+
+Two runs of Claude Opus 5.6 read the description and the final diff of all 39, without seeing each other's answers. They agreed on every pull request whether the description fits. None of us has read all 39 by hand.
+
 ## Sections
 
 | Section | Writer | Checker | File |
@@ -42,7 +53,7 @@ Taken on 24 Dec. The graph counts commits on `main` without merge commits. GitHu
 - Install guide and results: [install_guide.md](install_guide.md), [install_results.md](install_results.md)
 - User sessions: [outcome_sessions.md](outcome_sessions.md)
 - Live trial on linkedin-mcp-server (E3): https://github.com/sohanksome/Comb/issues/65
-- Demo video: `Group24_DemoVideo.mp4` in the submitted zip. The input and the decisions come from Daniel. The narration uses a clone of Daniel's voice. An AI agent prepared the demo pull request and started both reviews from Daniel's account, because no second person was available ([prq-spike #11](https://github.com/stickerdaniel/prq-spike/pull/11)).
+- Demo video: `Group24_DemoVideo.mp4` in the submitted zip. The input and the decisions come from Daniel. Gemini Neon wrote the spoken text, and Claude Opus 5.6 made the slides. The narration uses a clone of Daniel's voice. An AI agent prepared the demo pull request and started both reviews from Daniel's account, because no second person was available ([prq-spike #11](https://github.com/stickerdaniel/prq-spike/pull/11)).
 - All other sources cited in R1 to R4: [listed below](#sources-cited-in-r1-to-r4)
 
 ## Sources cited in R1 to R4
