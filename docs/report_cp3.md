@@ -9,6 +9,7 @@
 
 Comb runs a coding agent in your repository and reviews pull requests by your rules. The maintainer writes the checks in plain language in one file, `.prq/criteria.json`: about code, tests, UI details, descriptions or anything else the agent can read in the repository ([README](../README.md#setup-and-use)).
 
+- **Where it runs:** in GitHub Actions. We picked it because standard runners are [free for public repositories](https://docs.github.com/en/billing/concepts/product-billing/github-actions).
 - **Coding agents:** Comb drives the agent through its normal terminal, so it isn't tied to one product. In our prototype, Claude Code, Codex, Pi and OpenCode each returned a valid review ([experiment E3](reviewer_experiments.md#which-parts-ran-together)). The demo commit ships with Claude Code.
 - **The case we finished:** checking pull request descriptions. We picked one case so that we could finish and test it. The user sessions and the live trial cover this case.
 - **Other checks:** in the demo video, Comb reviews a pull request against three checks we wrote for security, UI components and error messages. It found all three planted mistakes ([prq-spike #11](https://github.com/stickerdaniel/prq-spike/pull/11)). Nobody has evaluated such checks with users yet.
