@@ -1,6 +1,6 @@
 # R2 Design: what users showed us, and what we changed
 
-> **Draft, 19 Dec.** Claude Opus 5.5 wrote the text from sohanksome's answers; the decisions in sections 1, 3 and 4 are sohanksome's. E2 session P4 is still to come and gets added by 20 Dec. R3 owns the numbers, so this section only uses observations.
+> Claude Opus 5.5 wrote the text from sohanksome's answers; the decisions in sections 1, 3 and 4 are sohanksome's. R3 owns the numbers, so this section only uses observations.
 
 We have two kinds of evidence, and we keep them apart:
 
@@ -36,7 +36,7 @@ These came from the team's design work rather than from a single test, but they 
 | P3 saw the bot first, and their later description without the bot had a problem statement, the issue link, the right default and concrete checks. | Participants may carry what the bot taught them into the second task, as the procedure expected. The rotation spreads this across sessions; R3 reports it as a limit. |
 | The review took 2:02, 1:45 and 1:48 to appear. | Acceptable for a 20-minute session; we did not ask participants about it. |
 
-**Limits:** three sessions with two hosts so far. In P1 and P2 the participants posted their edits as PR comments instead of editing the description; in P3 they edited the description, and both editing times ran over the 6-minute limit (see the session notes). P4 is still to come.
+**Limits:** three sessions with two hosts; the planned fourth session (P4) didn't take place. In P1 and P2 the participants posted their edits as PR comments instead of editing the description; in P3 they edited the description, and both editing times ran over the 6-minute limit (see the session notes).
 
 ## 4. What we change next
 
