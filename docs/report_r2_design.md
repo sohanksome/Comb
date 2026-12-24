@@ -44,6 +44,6 @@ These came from the team's design work rather than from a single test, but they 
 | --- | --- | --- | --- |
 | The verification fix tells the author to run the test first, then write what happened. | P1, P2 left verification unfixed | sohanksome | Merged in [#63](https://github.com/sohanksome/PR-message-quality-assurance-bot/pull/63) |
 | The issue-link fix tells the author to check the repository's Issues tab, then add "Closes #N". | P1, P2 didn't know which issue to link; P3 didn't link it in the task with the bot either | sohanksome | Merged in [#63](https://github.com/sohanksome/PR-message-quality-assurance-bot/pull/63) |
-| Polish findings fold into a collapsed section. | P2 found most of the review unhelpful; none of P1–P3 acted on a Polish finding | heyvrann | Merged in [#68](https://github.com/sohanksome/Comb/pull/68) on 22 Dec |
+| Polish findings fold into a collapsed section. | P2 found most of the review unhelpful; none of P1–P3 acted on a Polish finding | heyvrann | Merged in [#68](https://github.com/sohanksome/Comb/pull/68) on 22 Dec, after the demo commit |
 
 The last change was merged after the presentation on 21 Dec, so the demo commit doesn't include it.
