@@ -24,13 +24,7 @@ Comb runs a coding agent in your repository and reviews pull requests by your ru
 
 ## Changes after the presentation on 21 Dec
 
-This report describes the version we presented, commit [`777a62f`](https://github.com/sohanksome/Comb/commit/777a62ff751fd6c7504c316b6a991e5b688ae6a9). Since then we merged three changes to the reviewer:
-
-- [#69](https://github.com/sohanksome/Comb/pull/69), merged 21 Dec at 22:56: the agent can use the skills in the repository it reviews.
-- [#70](https://github.com/sohanksome/Comb/pull/70), merged 22 Dec at 14:43: a maintainer can set one test command. Comb runs it on the PR's code before the agent starts, in a container without network, and shows the result in the review comment.
-- [#68](https://github.com/sohanksome/Comb/pull/68), merged 22 Dec at 22:20: Polish findings are folded under their badge, so the findings to fix first stand out. They stay open when there is nothing else to read.
-
-The user sessions in this report ran before all three changes. All other merges since `777a62f` changed only documentation. If a linked file on `main` differs from this report, the report is newer.
+The report describes the demo commit. We merged three reviewer changes later: [#69](https://github.com/sohanksome/Comb/pull/69) (the agent can use the repository's skills), [#70](https://github.com/sohanksome/Comb/pull/70) (one test command per repository) and [#68](https://github.com/sohanksome/Comb/pull/68) (Polish findings are folded). The user sessions ran before them. If a linked file on `main` differs, the report is newer.
 
 ## Contributor graph
 
