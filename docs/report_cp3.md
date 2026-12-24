@@ -9,6 +9,8 @@
 
 Comb runs a coding agent in your repository and reviews pull requests by your rules. The maintainer writes the checks in plain language in one file, `.prq/criteria.json`: about code, tests, UI details, descriptions or anything else the agent can read in the repository ([README](../README.md#setup-and-use)).
 
+- **The problem:** maintainers get more pull requests than they can review. On [linkedin-mcp-server](https://github.com/stickerdaniel/linkedin-mcp-server), 158 contributors had opened 343 pull requests by 24 Dec 2026. The maintainer pushed their own commits to 59 of the 128 merged ones. We counted without the maintainer's own pull requests, bots and merge commits.
+- **Why an agent:** our first version sent the diff and the changed files in one prompt, at about $0.31 per review ([cost](interim_evaluation.md#cost-what-does-a-review-cost)). An agent opens the files it needs itself. We haven't measured its total usage ([DECISIONS.md](../DECISIONS.md)).
 - **Where it runs:** in GitHub Actions. We picked it because standard runners are [free for public repositories](https://docs.github.com/en/billing/concepts/product-billing/github-actions).
 - **Coding agents:** Comb drives the agent through its normal terminal, so it isn't tied to one product. In our prototype, Claude Code, Codex, Pi and OpenCode each returned a valid review ([experiment E3](reviewer_experiments.md#which-parts-ran-together)). The demo commit ships with Claude Code.
 - **The case we finished:** checking pull request descriptions. We picked one case so that we could finish and test it. The user sessions and the live trial cover this case.
