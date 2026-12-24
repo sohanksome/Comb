@@ -12,9 +12,10 @@ Comb runs a coding agent in your repository and reviews pull requests by your ru
 - **The problem:** maintainers get more pull requests than they can review. On [linkedin-mcp-server](https://github.com/stickerdaniel/linkedin-mcp-server), 158 contributors had opened 343 pull requests by 24 Dec 2026. The maintainer pushed their own commits to 59 of the 128 merged ones. We counted without the maintainer's own pull requests, bots and merge commits.
 - **Why an agent:** our first version sent the diff and the changed files in one prompt, at about $0.31 per review ([cost](interim_evaluation.md#cost-what-does-a-review-cost)). An agent opens the files it needs itself. We haven't measured its total usage ([DECISIONS.md](../DECISIONS.md)).
 - **Where it runs:** in GitHub Actions. We picked it because standard runners are [free for public repositories](https://docs.github.com/en/billing/concepts/product-billing/github-actions).
-- **Coding agents:** Comb drives the agent through its normal terminal, so it isn't tied to one product. In our prototype, Claude Code, Codex, Pi and OpenCode each returned a valid review ([experiment E3](reviewer_experiments.md#which-parts-ran-together)). The demo commit ships with Claude Code.
+- **Coding agents:** Comb drives the agent through its normal terminal, so it isn't tied to one product. In our prototype, Claude Code, Codex, Pi and OpenCode each returned a valid review ([experiment E3](reviewer_experiments.md#which-parts-ran-together)). The demo commit ships with Claude Code. The maintainer sets the model in one line of [`.prq/config.toml`](../reviewer/templates/github/README.md).
 - **The case we finished:** checking pull request descriptions. We picked one case so that we could finish and test it. The user sessions and the live trial cover this case.
 - **Other checks:** in the demo video, Comb reviews a pull request against three checks we wrote for security, UI components and error messages. It found all three planted mistakes ([prq-spike #11](https://github.com/stickerdaniel/prq-spike/pull/11)). Nobody has evaluated such checks with users yet.
+- **Planned next:** Comb only posts a comment today. We want it to request changes on GitHub when an important rule is broken.
 
 ## What we learned from our own pull requests
 
@@ -55,7 +56,7 @@ Taken on 24 Dec. The graph counts commits on `main` without merge commits. GitHu
 - Install guide and results: [install_guide.md](install_guide.md), [install_results.md](install_results.md)
 - User sessions: [outcome_sessions.md](outcome_sessions.md)
 - Live trial on linkedin-mcp-server (E3): https://github.com/sohanksome/Comb/issues/65
-- Demo video: `Group24_DemoVideo.mp4` in the submitted zip. The input and the decisions come from Daniel. Gemini Neon wrote the spoken text, and Claude Opus 5.6 made the slides. The narration uses a clone of Daniel's voice. An AI agent prepared the demo pull request and started both reviews from Daniel's account, because no second person was available ([prq-spike #11](https://github.com/stickerdaniel/prq-spike/pull/11)).
+- Demo video: `Group24_DemoVideo.mp4` in the submitted zip. The input and the decisions come from Daniel. Gemini Neon wrote the spoken text, and Claude Opus 5.6 edited it and made the slides. The narration uses a clone of Daniel's voice. An AI agent prepared the demo pull request and started both reviews from Daniel's account, because no second person was available ([prq-spike #11](https://github.com/stickerdaniel/prq-spike/pull/11)).
 - All other sources cited in R1 to R4: [listed below](#sources-cited-in-r1-to-r4)
 
 ## Sources cited in R1 to R4
