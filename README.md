@@ -136,7 +136,7 @@ For code, start only when **Needs** has merged into `main`. For other tasks, col
 | 15 noon | **E1** Merge the [test procedure](docs/cp3_evidence.md#user-tests) in `docs/outcome_sessions.md` | UGisBusy | sohanksome | N0 | ⬜ |
 | 17–19 | **E2** Run one live session each. Keep paired edits and anonymized notes. | UGisBusy, sohanksome, Daniel | heyvrann | E1, prototype choice | ⬜ |
 | 18 | **R1** Explain the chosen architecture, AI boundaries and failure behavior | Daniel | heyvrann | Choice, run logs | ⬜ |
-| 18 | **R2** Draft from the [two written CP2 tests](docs/design_rationale.md#user-tests-outside-the-team). Explain design changes. Add E2 findings by 20 Dec. | sohanksome | heyvrann | CP2, choice, then E2 | ⬜ |
+| 18 | **R2** Draft from the [two written CP2 tests](docs/design_rationale.md#user-tests-outside-the-team). Explain design changes. Add E2 findings by 20 Dec. | sohanksome | heyvrann | CP2, choice, then E2 | ✓ [#62](https://github.com/sohanksome/Comb/pull/62), corrected in [#73](https://github.com/sohanksome/Comb/pull/73) |
 | 19, 18:00 | **E3** Count real contributor responses on `linkedin-mcp-server` and record gaps | Daniel | heyvrann | Authorized live evidence | ⬜ |
 | 20 | **R3** Compare outcomes, final prompt tests and replay results. Report limits. | heyvrann | Daniel | E2, E3, N7, tested build | ⬜ |
 | 20 | **R4** Credit code and writing. Collect four accounts and agree on three changes. | UGisBusy | Daniel | PRs, team notes, retrospective | ⬜ |
