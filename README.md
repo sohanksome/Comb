@@ -80,7 +80,7 @@ Scripts run 2 checks. Claude Code judges 8 against the diff. Configure checks an
 <details>
 <summary>Results</summary>
 
-- **Live trial:** 2 PRs reviewed on `linkedin-mcp-server`; 1 correct suggestion, not yet addressed ([#65](https://github.com/sohanksome/PR-message-quality-assurance-bot/issues/65)).
+- **Live trial:** 2 PRs reviewed on `linkedin-mcp-server`; 1 suggestion, which the maintainer judged wrong ([#65](https://github.com/sohanksome/PR-message-quality-assurance-bot/issues/65)).
 - **User sessions:** 3 participants edited 1 description alone and 1 after a live review ([sessions](docs/outcome_sessions.md)).
 - **Install test:** fresh-clone run ([results](docs/install_results.md)).
 
@@ -114,7 +114,7 @@ For code, start only when **Needs** has merged into `main`. For other tasks, col
 | By | Task | Owner | Check | Needs | Proof |
 | --- | --- | --- | --- | --- | --- |
 | 12 | **N0** Record five reviewer decisions | Daniel | heyvrann | Design choices | ✓ [#35](https://github.com/sohanksome/PR-message-quality-assurance-bot/pull/35) |
-| 13 | **N0** Confirm owners, steward slots and video pair. Record the decisions and agree on the plan. | Daniel | heyvrann | 17:00 replies | ⬜ |
+| 13 | **N0** Confirm owners, steward slots and video pair. Record the decisions and agree on the plan. | Daniel | heyvrann | 17:00 replies | ✓ [#36](https://github.com/sohanksome/PR-message-quality-assurance-bot/pull/36) |
 | 13 | **[N1](docs/reviewer_plan.md#n1)** Merge package, schemas, fixtures and offline CI | Daniel | heyvrann | N0 | ✓ [#40](https://github.com/sohanksome/PR-message-quality-assurance-bot/pull/40) |
 | 14 am | **[N3a](docs/reviewer_plan.md#n3a)** Check three sections and validate reports | Daniel | heyvrann | N1 | ✓ [#41](https://github.com/sohanksome/PR-message-quality-assurance-bot/pull/41) via [#47](https://github.com/sohanksome/PR-message-quality-assurance-bot/pull/47) |
 | 14 noon | **[N6](docs/reviewer_plan.md#n6)** Run [CLIProxyAPI](docs/reviewer_plan.md#cliproxyapi-and-personal-subscriptions), broker, gVisor and Herdr in one Actions job | Daniel | heyvrann | N3a | ✓ [#42](https://github.com/sohanksome/PR-message-quality-assurance-bot/pull/42) |
@@ -125,7 +125,7 @@ For code, start only when **Needs** has merged into `main`. For other tasks, col
 | 15 | **[N8](docs/reviewer_plan.md#n8)** Ship the workflow template. Verify subscription sign-in through CLIProxyAPI in the spike only. | Daniel | UGisBusy | N3b | ✓ [#46](https://github.com/sohanksome/PR-message-quality-assurance-bot/pull/46) via [#53](https://github.com/sohanksome/PR-message-quality-assurance-bot/pull/53) |
 | 15 | **[N7](docs/reviewer_plan.md#n7)** Compare two offline replays with 24 human labels | sohanksome | UGisBusy | N3a, N3b | ✓ [#50](https://github.com/sohanksome/PR-message-quality-assurance-bot/pull/50) |
 | 16, 10:00 | **[R6](docs/reviewer_plan.md#r6)** Merge the [guide](docs/install_guide.md). UGisBusy tests a fresh clone on a second machine and records it in [the results](docs/install_results.md). | heyvrann | UGisBusy | N8 | ⬜ |
-| 19 | **[N9](docs/reviewer_plan.md#n9)** Reproduce and fix each defect, then retest | Module owner | Daniel or heyvrann | Test or recording finding | ⬜ |
+| 19 | **[N9](docs/reviewer_plan.md#n9)** Reproduce and fix each defect, then retest | Module owner | Daniel or heyvrann | Test or recording finding | ✓ [#54](https://github.com/sohanksome/PR-message-quality-assurance-bot/pull/54), [#57](https://github.com/sohanksome/PR-message-quality-assurance-bot/pull/57) and [#61](https://github.com/sohanksome/PR-message-quality-assurance-bot/pull/61) |
 
 **[Prototype choice](docs/cp3_evidence.md#prototype-choice), 16 Dec at 12:00.** Daniel records the team’s decision in [DECISIONS.md](DECISIONS.md). For the new reviewer we need N0 through N8 on `main`, R6 on a second machine and a live `/review` comment under hosted gVisor on a teammate’s fork PR. The Python fallback also needs its own live review comment before noon. No paid API key is available for either path.
 
@@ -133,24 +133,24 @@ For code, start only when **Needs** has merged into `main`. For other tasks, col
 
 | By | Task | Owner | Check | Needs | Proof |
 | --- | --- | --- | --- | --- | --- |
-| 15 noon | **E1** Merge the [test procedure](docs/cp3_evidence.md#user-tests) in `docs/outcome_sessions.md` | UGisBusy | sohanksome | N0 | ⬜ |
-| 17–19 | **E2** Run one live session each. Keep paired edits and anonymized notes. | UGisBusy, sohanksome, Daniel | heyvrann | E1, prototype choice | ⬜ |
-| 18 | **R1** Explain the chosen architecture, AI boundaries and failure behavior | Daniel | heyvrann | Choice, run logs | ⬜ |
+| 15 noon | **E1** Merge the [test procedure](docs/cp3_evidence.md#user-tests) in `docs/outcome_sessions.md` | UGisBusy | sohanksome | N0 | ✓ [#51](https://github.com/sohanksome/PR-message-quality-assurance-bot/pull/51) |
+| 17–19 | **E2** Run one live session each. Keep paired edits and anonymized notes. | UGisBusy, sohanksome, Daniel | heyvrann | E1, prototype choice | ✓ 3 of 4 sessions ([#51](https://github.com/sohanksome/PR-message-quality-assurance-bot/pull/51)), no P4 session |
+| 18 | **R1** Explain the chosen architecture, AI boundaries and failure behavior | Daniel | heyvrann | Choice, run logs | ✓ [#71](https://github.com/sohanksome/PR-message-quality-assurance-bot/pull/71) |
 | 18 | **R2** Draft from the [two written CP2 tests](docs/design_rationale.md#user-tests-outside-the-team). Explain design changes. Add E2 findings by 20 Dec. | sohanksome | heyvrann | CP2, choice, then E2 | ✓ [#62](https://github.com/sohanksome/Comb/pull/62), corrected in [#73](https://github.com/sohanksome/Comb/pull/73) |
-| 19, 18:00 | **E3** Count real contributor responses on `linkedin-mcp-server` and record gaps | Daniel | heyvrann | Authorized live evidence | ⬜ |
-| 20 | **R3** Compare outcomes, final prompt tests and replay results. Report limits. | heyvrann | Daniel | E2, E3, N7, tested build | ⬜ |
-| 20 | **R4** Credit code and writing. Collect four accounts and agree on three changes. | UGisBusy | Daniel | PRs, team notes, retrospective | ⬜ |
-| 20–23 | **R8** Assemble one PDF. Add demo SHA, sources and submission-day contributor graph. | Daniel | heyvrann | R1–R4, then F1 | ⬜ |
+| 19, 18:00 | **E3** Count real contributor responses on `linkedin-mcp-server` and record gaps | Daniel | heyvrann | Authorized live evidence | ✓ [#65](https://github.com/sohanksome/PR-message-quality-assurance-bot/issues/65) |
+| 20 | **R3** Compare outcomes, final prompt tests and replay results. Report limits. | heyvrann | Daniel | E2, E3, N7, tested build | ✓ [#72](https://github.com/sohanksome/Comb/pull/72), prompt suite run added in [#75](https://github.com/sohanksome/Comb/pull/75) |
+| 20 | **R4** Credit code and writing. Collect four accounts and agree on three changes. | UGisBusy | Daniel | PRs, team notes, retrospective | ✓ [#64](https://github.com/sohanksome/PR-message-quality-assurance-bot/pull/64) |
+| 20–23 | **R8** Assemble one PDF. Add demo SHA, sources and submission-day contributor graph. | Daniel | heyvrann | R1–R4, then F1 | ✓ [Report](docs/report_cp3.md) |
 
 ### Present and submit
 
 | By | Task | Owner | Check | Needs | Proof |
 | --- | --- | --- | --- | --- | --- |
 | 16–17 | **R5** Finish the [A2 poster](docs/cp3_evidence.md#poster-and-presentation) by 22:00 on 16 Dec. Print free at the department shop by 17 Dec. | sohanksome | Daniel | Choice, verified results | ✓ [#38](https://github.com/sohanksome/PR-message-quality-assurance-bot/pull/38), printed 17 Dec |
-| 19 | **R7** Record a [five-minute video](docs/cp3_evidence.md#demo-video) with two simultaneous users | Daniel, heyvrann | UGisBusy, sohanksome | Working build, early results, retrospective | ⬜ |
-| 21 | **F1** Set up by 10:20. Present together. Each votes for three other groups before noon. | All four | Daniel | R5 print, tested demo SHA | ⬜ |
+| 19 | **R7** Record a [five-minute video](docs/cp3_evidence.md#demo-video) with two simultaneous users | Daniel, heyvrann | UGisBusy, sohanksome | Working build, early results, retrospective | ✓ [Demo video](docs/media/Group24_DemoVideo.mp4) |
+| 21 | **F1** Set up by 10:20. Present together. Each votes for three other groups before noon. | All four | Daniel | R5 print, tested demo SHA | ✓ Presented 21 Dec |
 | 23 | **P1** Evaluate the other three teammates privately on E3 | Each member | Self | PR and review links | ⬜ |
-| 23 evening | **Z1** Verify and upload [one team ZIP](docs/cp3_evidence.md#submission) to E3 | Daniel | heyvrann | R7, R8, final audit | ⬜ |
+| 23 evening | **Z1** Verify and upload [one team ZIP](docs/cp3_evidence.md#submission) to E3 | Daniel | heyvrann | R7, R8, final audit | Due on E3 on 24 Dec |
 
 **[CP3](https://csic30216-fall26.denniswang.net/project/cp3/) and individual peer evaluations are due Thu 24 Dec, 23:59 Taipei.** Report on the version shown at the [final presentation](https://csic30216-fall26.denniswang.net/project/final-presentation/) on 21 Dec. The video pair and other assignments above are proposals until confirmed.
 

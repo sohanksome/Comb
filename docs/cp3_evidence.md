@@ -26,13 +26,13 @@ At our Google Meet on 13 Dec we agreed to comment on [the draft](https://github.
 
 ## Individual evidence
 
-Each person links one additional merged substantive code PR since CP2, one genuine revision cycle on their own PR and at least two recorded steward turns in total. Documentation or configuration alone does not satisfy the code requirement. The proposed implementation tasks below are **not** proof of completion.
+Each person links one additional merged substantive code PR since CP2, one genuine revision cycle on their own PR and at least two recorded steward turns in total. Documentation or configuration alone does not satisfy the code requirement.
 
 | Person | Code PR since CP2 | Changes requested, updated, approved | Recorded steward turns |
 | --- | --- | --- | --- |
-| Daniel | Open: N1 or later code | [#20](https://github.com/sohanksome/PR-message-quality-assurance-bot/pull/20) | [24 Sep](../DECISIONS.md) and [26 Nov](../DECISIONS.md) |
-| heyvrann | Open: N2 | Open | 28 Nov, one more needed |
-| UGisBusy | Open: N4 | [#25](https://github.com/sohanksome/PR-message-quality-assurance-bot/pull/25) | 27 Nov, one more needed |
+| Daniel | [#40](https://github.com/sohanksome/Comb/pull/40), reviewer contracts (N1), merged 16 Dec | [#20](https://github.com/sohanksome/Comb/pull/20): [changes requested](https://github.com/sohanksome/Comb/pull/20#pullrequestreview-6086339790), [updated](https://github.com/sohanksome/Comb/commit/3ab8238), [approved](https://github.com/sohanksome/Comb/pull/20#pullrequestreview-6086898477) | [24 Sep](../DECISIONS.md#2026-09-24--initial-code-steward) and [26 Nov](../DECISIONS.md#2026-11-26--cp2-code-steward-rotation-1-review-status) |
+| heyvrann | N2 [#49](https://github.com/sohanksome/Comb/pull/49); folded Polish findings [#68](https://github.com/sohanksome/Comb/pull/68) | [#72](https://github.com/sohanksome/Comb/pull/72) | [28 Nov](../DECISIONS.md#2026-11-28--cp2-code-steward-rotation-4-review-status) and [12 to 17 Dec, recorded 23 Dec](../DECISIONS.md#2026-12-23--cp3-code-steward-turn-of-heyvrann-recorded-late) |
+| UGisBusy | [#52](https://github.com/sohanksome/Comb/pull/52), criteria and review request (N4), merged 17 Dec | [#9](https://github.com/sohanksome/Comb/pull/9): [changes requested](https://github.com/sohanksome/Comb/pull/9#pullrequestreview-6076649464), [updated](https://github.com/sohanksome/Comb/compare/f8c79b6...640ce9d), [approved](https://github.com/sohanksome/Comb/pull/9#pullrequestreview-6083894623) | [27 Nov](../DECISIONS.md#2026-11-27--cp2-code-steward-rotation-2-review-status), one more needed |
 | sohanksome | N7 [#50](https://github.com/sohanksome/Comb/pull/50), fixed in [#61](https://github.com/sohanksome/Comb/pull/61); fix text [#63](https://github.com/sohanksome/Comb/pull/63) | [#73](https://github.com/sohanksome/Comb/pull/73) since CP2, [#23](https://github.com/sohanksome/PR-message-quality-assurance-bot/pull/23) before | [28 Nov](../DECISIONS.md#2026-11-28--cp2-code-steward-rotation-3-review-status) and [14 to 17 Dec, recorded 20 Dec](../DECISIONS.md#2026-12-20--cp3-code-steward-turn-of-sohanksome-recorded-late) |
 
 UGisBusy checks this table with each person on 16 Dec and again for R4 on 20 Dec. Daniel verifies links on submission day. For every new turn, keep the designation, a substantive review and the resulting change or approval together. The contributor graph alone cannot show those steps.
