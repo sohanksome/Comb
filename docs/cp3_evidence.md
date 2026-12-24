@@ -33,7 +33,7 @@ Each person links one additional merged substantive code PR since CP2, one genui
 | Daniel | Open: N1 or later code | [#20](https://github.com/sohanksome/PR-message-quality-assurance-bot/pull/20) | [24 Sep](../DECISIONS.md) and [26 Nov](../DECISIONS.md) |
 | heyvrann | Open: N2 | Open | 28 Nov, one more needed |
 | UGisBusy | Open: N4 | [#25](https://github.com/sohanksome/PR-message-quality-assurance-bot/pull/25) | 27 Nov, one more needed |
-| sohanksome | Open: N7 | [#23](https://github.com/sohanksome/PR-message-quality-assurance-bot/pull/23) | 28 Nov, one more needed |
+| sohanksome | N7 [#50](https://github.com/sohanksome/Comb/pull/50), fixed in [#61](https://github.com/sohanksome/Comb/pull/61); fix text [#63](https://github.com/sohanksome/Comb/pull/63) | [#73](https://github.com/sohanksome/Comb/pull/73) since CP2, [#23](https://github.com/sohanksome/PR-message-quality-assurance-bot/pull/23) before | [28 Nov](../DECISIONS.md#2026-11-28--cp2-code-steward-rotation-3-review-status) and [14 to 17 Dec, recorded 20 Dec](../DECISIONS.md#2026-12-20--cp3-code-steward-turn-of-sohanksome-recorded-late) |
 
 UGisBusy checks this table with each person on 16 Dec and again for R4 on 20 Dec. Daniel verifies links on submission day. For every new turn, keep the designation, a substantive review and the resulting change or approval together. The contributor graph alone cannot show those steps.
 
